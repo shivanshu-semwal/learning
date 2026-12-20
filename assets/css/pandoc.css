@@ -1,8 +1,8 @@
-@import url("https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Literata:opsz,wght@7..72,400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&family=Ubuntu+Mono:wght@400;700&display=swap");
 
 :root {
   color-scheme: light dark;
-  font-family: "Literata", Georgia, serif;
+  font-family: "Ubuntu", sans-serif;
   font-size: 16px;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -45,20 +45,20 @@ body {
   margin: 0;
   background: var(--page);
   color: var(--ink);
-  font-family: "Literata", Georgia, serif;
+  font-family: "Ubuntu", sans-serif;
   line-height: 1.8;
 }
 
 .site-header {
-  background: #18243a;
-  color: #fff;
-  font-family: "Fira Sans", sans-serif;
+  background: var(--page);
+  color: var(--ink);
+  font-family: "Ubuntu", sans-serif;
 }
 
 .site-header-inner {
   display: flex;
-  width: min(1120px, calc(100% - 40px));
-  min-height: 62px;
+  width: min(1640px, calc(100% - 80px));
+  min-height: 76px;
   align-items: center;
   justify-content: space-between;
   margin: 0 auto;
@@ -71,36 +71,38 @@ body {
 }
 
 .brand {
-  font-size: 1.05rem;
-  font-weight: 600;
-  letter-spacing: 0.01em;
+  color: var(--primary);
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
 }
 
 .library-link {
-  border: 1px solid rgb(255 255 255 / 28%);
+  border: 1px solid var(--line);
   border-radius: 999px;
   padding: 0.4rem 0.8rem;
-  color: #e2eaff;
+  color: var(--primary);
   font-size: 0.85rem;
 }
 
 .library-link:hover {
-  background: rgb(255 255 255 / 10%);
+  background: var(--primary-soft);
 }
 
 .page-shell {
-  width: min(900px, calc(100% - 40px));
-  margin: 3rem auto 5rem;
+  width: min(1640px, calc(100% - 80px));
+  margin: 2rem auto 5rem;
 }
 
 .page-heading {
-  margin-bottom: 2rem;
+  margin-bottom: 3rem;
 }
 
 .eyebrow {
   margin: 0 0 0.5rem;
   color: var(--primary);
-  font-family: "Fira Sans", sans-serif;
+  font-family: "Ubuntu", sans-serif;
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.13em;
@@ -109,8 +111,8 @@ body {
 
 .page-heading h1 {
   margin: 0;
-  font-family: "Fira Sans", sans-serif;
-  font-size: clamp(2.1rem, 5vw, 3.25rem);
+  font-family: "Ubuntu", sans-serif;
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
   font-weight: 600;
   letter-spacing: -0.035em;
   line-height: 1.15;
@@ -125,38 +127,39 @@ body {
 .document-date {
   margin: 0.75rem 0 0;
   color: var(--muted);
-  font-family: "Fira Sans", sans-serif;
+  font-family: "Ubuntu", sans-serif;
   font-size: 0.9rem;
 }
 
 .toc-panel {
-  margin: 0 0 2.5rem;
+  margin: 0 0 4rem;
   border: 1px solid var(--line);
-  border-radius: 0.85rem;
-  padding: 1.15rem 1.4rem;
+  border-radius: 1.2rem;
+  padding: 2rem 2.5rem;
   background: var(--surface);
   box-shadow: var(--shadow);
-  font-family: "Fira Sans", sans-serif;
+  font-family: "Ubuntu", sans-serif;
 }
 
 .toc-panel h2 {
-  margin: 0 0 0.4rem;
-  font-size: 1rem;
+  margin: 0 0 0.8rem;
+  font-size: 1.5rem;
   font-weight: 600;
 }
 
 .toc-panel ul {
-  margin: 0.25rem 0 0;
-  padding-left: 1.2rem;
+  margin: 0.4rem 0;
+  padding-left: 1.4rem;
 }
 
 .toc-panel li {
-  margin: 0.15rem 0;
+  margin: 0.45rem 0;
 }
 
 .toc-panel a {
   color: var(--primary);
-  font-size: 0.92rem;
+  font-size: 1.2rem;
+  line-height: 1.55;
   text-decoration: none;
 }
 
@@ -177,7 +180,7 @@ body {
 .prose h6 {
   margin: 2.2em 0 0.65em;
   color: var(--ink);
-  font-family: "Fira Sans", sans-serif;
+  font-family: "Ubuntu", sans-serif;
   font-weight: 600;
   line-height: 1.3;
   scroll-margin-top: 1.5rem;
@@ -246,7 +249,7 @@ body {
 
 .prose code,
 .prose pre {
-  font-family: "JetBrains Mono", "SFMono-Regular", Consolas, monospace;
+  font-family: "Ubuntu Mono", "SFMono-Regular", Consolas, monospace;
   font-size: 0.88em;
 }
 
@@ -293,7 +296,7 @@ body {
 
 .prose th {
   background: var(--primary-soft);
-  font-family: "Fira Sans", sans-serif;
+  font-family: "Ubuntu", sans-serif;
   font-weight: 600;
 }
 
@@ -320,7 +323,7 @@ body {
   border-top: 1px solid var(--line);
   padding: 1.5rem 1rem 2.5rem;
   color: var(--muted);
-  font-family: "Fira Sans", sans-serif;
+  font-family: "Ubuntu", sans-serif;
   font-size: 0.9rem;
   text-align: center;
 }
@@ -341,7 +344,7 @@ body {
 
   .page-shell {
     width: calc(100% - 28px);
-    margin-top: 2rem;
+    margin-top: 1.5rem;
   }
 
   .page-heading h1 {
@@ -353,6 +356,15 @@ body {
   }
 
   .toc-panel {
-    padding: 1rem;
+    margin-bottom: 3rem;
+    padding: 1.25rem;
+  }
+
+  .toc-panel h2 {
+    font-size: 1.25rem;
+  }
+
+  .toc-panel a {
+    font-size: 1rem;
   }
 }
