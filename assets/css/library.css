@@ -1,0 +1,456 @@
+@import url("https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&family=Ubuntu+Mono:wght@400;700&display=swap");
+
+:root {
+  color-scheme: light dark;
+  font-family: "Ubuntu", sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  --page: #f4f6fb;
+  --surface: #fff;
+  --ink: #1b2538;
+  --muted: #647087;
+  --line: #dce3ee;
+  --primary: #3659a8;
+  --primary-soft: #e9efff;
+  --shadow: 0 16px 42px rgb(25 42 79 / 9%);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #111827;
+    --surface: #1a2435;
+    --ink: #e7ebf3;
+    --muted: #a9b5c9;
+    --line: #354156;
+    --primary: #a9bdff;
+    --primary-soft: #283653;
+    --shadow: 0 18px 48px rgb(0 0 0 / 22%);
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background:
+    radial-gradient(ellipse at 10% 0, rgb(71 111 211 / 9%), transparent 34rem),
+    var(--page);
+  color: var(--ink);
+  font-family: "Ubuntu", sans-serif;
+}
+
+.hero {
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 85% 20%, rgb(135 165 255 / 27%), transparent 28rem),
+    linear-gradient(125deg, #172554, #1d4ed8 72%, #3559a8);
+  color: #fff;
+}
+
+.hero-inner {
+  width: min(1200px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: 4.25rem 0 5.5rem;
+}
+
+.eyebrow,
+.section-eyebrow {
+  margin: 0 0 0.8rem;
+  color: #bfdbfe;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: clamp(2.6rem, 6vw, 4.7rem);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 1.06;
+}
+
+.intro {
+  max-width: 44rem;
+  margin: 1rem 0 1.75rem;
+  color: #dbeafe;
+  font-size: clamp(1rem, 2vw, 1.2rem);
+  line-height: 1.65;
+}
+
+.hero-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.hero-stats span {
+  border: 1px solid rgb(255 255 255 / 25%);
+  border-radius: 999px;
+  padding: 0.45rem 0.8rem;
+  background: rgb(255 255 255 / 9%);
+  color: #eaf1ff;
+  font-size: 0.9rem;
+}
+
+.hero-stats strong {
+  margin-right: 0.2rem;
+  color: #fff;
+}
+
+.site-main {
+  width: min(1200px, calc(100% - 48px));
+  margin: -2.7rem auto 5rem;
+}
+
+.search-card {
+  position: relative;
+  z-index: 1;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  padding: 1.25rem 1.5rem 1rem;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.search-card label {
+  display: block;
+  margin-bottom: 0.6rem;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+#search {
+  width: 100%;
+  min-height: 3.2rem;
+  border: 1px solid var(--line);
+  border-radius: 0.7rem;
+  padding: 0.75rem 1rem;
+  outline: none;
+  background: var(--page);
+  color: var(--ink);
+  font: inherit;
+  font-size: 1rem;
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+
+#search::placeholder {
+  color: var(--muted);
+}
+
+#search:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 22%, transparent);
+}
+
+#result-count {
+  min-height: 1.25rem;
+  margin: 0.55rem 0 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.collections {
+  padding-top: 3.5rem;
+}
+
+.section-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 2rem;
+  margin: 0 0 1.5rem;
+}
+
+.section-eyebrow {
+  margin-bottom: 0.35rem;
+  color: var(--primary);
+}
+
+.section-heading h2 {
+  margin: 0;
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  letter-spacing: -0.025em;
+}
+
+.section-heading > p {
+  max-width: 25rem;
+  margin: 0 0 0.2rem;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+#file-tree > ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+}
+
+#file-tree li {
+  min-width: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.collection-card,
+.root-file {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 0.9rem;
+  background: var(--surface);
+  box-shadow: 0 5px 16px rgb(25 42 79 / 4%);
+  transition: border-color 150ms ease, box-shadow 150ms ease, transform 150ms ease;
+}
+
+.collection-card:hover,
+.root-file:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--primary) 48%, var(--line));
+  box-shadow: var(--shadow);
+}
+
+.tree-directory details > summary {
+  display: flex;
+  min-height: 4.75rem;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.85rem 1rem;
+  cursor: pointer;
+  font-weight: 700;
+  list-style: none;
+}
+
+.tree-directory details > summary::-webkit-details-marker {
+  display: none;
+}
+
+.tree-directory details > summary::after {
+  width: 0.55rem;
+  height: 0.55rem;
+  flex: 0 0 auto;
+  margin-left: auto;
+  transform: rotate(45deg);
+  border-right: 2px solid var(--muted);
+  border-bottom: 2px solid var(--muted);
+  content: "";
+  transition: transform 150ms ease;
+}
+
+.tree-directory details[open] > summary::after {
+  transform: translateY(0.18rem) rotate(225deg);
+}
+
+.folder-icon {
+  position: relative;
+  display: block;
+  width: 2.65rem;
+  height: 2.65rem;
+  flex: 0 0 auto;
+  border-radius: 0.8rem;
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+.folder-icon::before {
+  position: absolute;
+  top: 1rem;
+  left: 0.72rem;
+  width: 1.12rem;
+  height: 0.75rem;
+  border: 2px solid currentColor;
+  border-radius: 0.18rem;
+  content: "";
+}
+
+.folder-icon::after {
+  position: absolute;
+  top: 0.77rem;
+  left: 0.8rem;
+  width: 0.52rem;
+  height: 0.23rem;
+  border: 2px solid currentColor;
+  border-bottom: 0;
+  border-radius: 0.16rem 0.16rem 0 0;
+  content: "";
+}
+
+.folder-name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.folder-count {
+  flex: 0 0 auto;
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 500;
+}
+
+.collection-card > details > ul {
+  margin: 0;
+  border-top: 1px solid var(--line);
+  padding: 0.65rem 1rem 1rem 1.3rem;
+}
+
+.tree-directory .tree-directory {
+  border-top: 1px solid var(--line);
+}
+
+.tree-directory .tree-directory details > summary {
+  min-height: 2.9rem;
+  padding: 0.55rem 0.2rem;
+  font-size: 0.93rem;
+}
+
+.tree-directory .tree-directory .folder-icon {
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: 0.55rem;
+}
+
+.tree-directory .tree-directory .folder-icon::before {
+  top: 0.72rem;
+  left: 0.5rem;
+  width: 0.85rem;
+  height: 0.55rem;
+}
+
+.tree-directory .tree-directory .folder-icon::after {
+  top: 0.53rem;
+  left: 0.55rem;
+  width: 0.4rem;
+  height: 0.2rem;
+}
+
+.tree-directory .tree-directory details > ul {
+  margin: 0 0 0.65rem 0.85rem;
+  border-left: 1px solid var(--line);
+  padding: 0.15rem 0 0.15rem 0.8rem;
+}
+
+.folder-count {
+  white-space: nowrap;
+}
+
+.tree-file a {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  border-radius: 0.4rem;
+  padding: 0.48rem 0.55rem;
+  color: var(--ink);
+  font-size: 0.9rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  text-decoration: none;
+}
+
+.tree-file a::before {
+  width: 0.48rem;
+  height: 0.48rem;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--primary);
+  content: "";
+  opacity: 0.7;
+}
+
+.tree-file a:hover,
+.tree-file a:focus-visible {
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+.root-file a {
+  min-height: 4.75rem;
+  padding: 1rem;
+  font-weight: 600;
+}
+
+.root-file a::before {
+  width: 1rem;
+  height: 1.25rem;
+  border: 1.5px solid var(--primary);
+  border-radius: 0.15rem;
+  background: transparent;
+  opacity: 1;
+}
+
+li[hidden] {
+  display: none;
+}
+
+#empty-state {
+  display: none;
+  border: 1px dashed var(--line);
+  border-radius: 0.8rem;
+  padding: 2rem 1rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+.site-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  border-top: 1px solid var(--line);
+  padding: 1.5rem max(24px, calc((100% - 1200px) / 2)) 2rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+@media (max-width: 700px) {
+  .hero-inner,
+  .site-main {
+    width: calc(100% - 32px);
+  }
+
+  .hero-inner {
+    padding: 3rem 0 4.5rem;
+  }
+
+  .site-main {
+    margin-top: -2.25rem;
+  }
+
+  .search-card {
+    padding: 1rem 1rem 0.8rem;
+  }
+
+  .collections {
+    padding-top: 2.75rem;
+  }
+
+  .section-heading {
+    display: block;
+  }
+
+  .section-heading > p {
+    margin-top: 0.5rem;
+  }
+
+  #file-tree > ul {
+    grid-template-columns: 1fr;
+  }
+
+  .site-footer {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
