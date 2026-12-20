@@ -1,0 +1,1943 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Human History: True Uniform Scale (Global &amp; Indian)</title>
+  <style>
+    /* ==========================================================================
+       Design Tokens & Warm Editorial / Museum Palette
+       ========================================================================== */
+    :root {
+      --bg-parchment: #faf8f5;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f3efe8;
+      --border-light: #e5dfd3;
+      --border-strong: #cfc6b6;
+      --text-primary: #1f1d1a;
+      --text-secondary: #59544c;
+      --text-muted: #847d72;
+      --accent-crimson: #9e2a2b;
+      --accent-ink: #2b2926;
+
+      /* Classic Historical Era Colors */
+      --era-prehistory: #e5cfa0;
+      --era-ancient: #e8b8a4;
+      --era-medieval: #dfb3b3;
+      --era-early-modern: #bdd5cd;
+      --era-modern: #b8cbe0;
+
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --shadow-sm: 0 1px 3px rgba(31, 29, 26, 0.06);
+      --shadow-md: 0 4px 14px rgba(31, 29, 26, 0.08);
+      --font-serif: 'Georgia', 'Iowan Old Style', 'Palatino Linotype', 'Times New Roman', serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-parchment);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 3rem;
+    }
+
+    /* ==========================================================================
+       Header & Preset Switcher
+       ========================================================================== */
+    header {
+      text-align: center;
+      margin-bottom: 1.75rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .eyebrow {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+      font-weight: 700;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+      margin-bottom: 0.5rem;
+    }
+
+    .subtitle {
+      font-size: 0.98rem;
+      color: var(--text-secondary);
+      max-width: 680px;
+      margin: 0 auto 1.25rem;
+    }
+
+    .preset-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    .preset-btn {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 0.55rem 0.95rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .preset-btn:hover {
+      border-color: var(--text-primary);
+      color: var(--text-primary);
+      background: #fffdf9;
+    }
+
+    .preset-btn.active {
+      background: var(--accent-ink);
+      color: #faf8f5;
+      border-color: var(--accent-ink);
+    }
+
+    /* ==========================================================================
+       Cards & Section Layout
+       ========================================================================== */
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 1.35rem 1.5rem;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 1.5rem;
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    /* Toggle Switch */
+    .toggle-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+      user-select: none;
+      padding: 0.35rem 0.7rem;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: 999px;
+    }
+
+    .toggle-label input {
+      accent-color: var(--accent-crimson);
+      width: 15px;
+      height: 15px;
+      cursor: pointer;
+    }
+
+    /* ==========================================================================
+       Overview Comparison Bars
+       ========================================================================== */
+    .bar-group {
+      margin-bottom: 1rem;
+    }
+
+    .scale-block {
+      padding-bottom: 1.25rem;
+      margin-bottom: 1.25rem;
+      border-bottom: 1px dashed var(--border-light);
+    }
+
+    .scale-block:last-of-type {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .bar-axis-labels {
+      position: relative;
+      width: 100%;
+      margin-top: 4px;
+      user-select: none;
+    }
+
+    .overview-ruler-strip {
+      position: relative;
+      width: 100%;
+      height: 7px;
+      border: 1px solid var(--border-strong);
+      border-radius: 2px;
+      overflow: hidden;
+      background: #fdfbf7;
+    }
+
+    .overview-ruler-block {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+    }
+
+    .overview-ruler-ticks {
+      position: relative;
+      width: 100%;
+      height: 24px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .overview-tick {
+      position: absolute;
+      top: 0;
+      width: 1px;
+      background: var(--text-secondary);
+      transform: translateX(-0.5px);
+    }
+
+    .overview-tick.major {
+      height: 8px;
+      background: var(--text-primary);
+    }
+
+    .overview-tick.minor {
+      height: 4px;
+      background: rgba(89, 84, 76, 0.45);
+    }
+
+    .overview-tick-label {
+      position: absolute;
+      top: 9px;
+      transform: translateX(-50%);
+      white-space: nowrap;
+      color: var(--text-secondary);
+    }
+
+    .overview-ruler-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .print-btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      padding: 0.38rem 0.8rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .print-btn:hover {
+      background: var(--accent-ink);
+      color: #faf8f5;
+      border-color: var(--accent-ink);
+    }
+
+    .bar-label-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .bar-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .bar-range-note {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .proportion-bar {
+      display: flex;
+      width: 100%;
+      height: 40px;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-subtle);
+    }
+
+    .bar-segment {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: rgba(31, 29, 26, 0.88);
+      border-right: 1px solid rgba(31, 29, 26, 0.16);
+      overflow: hidden;
+      white-space: nowrap;
+      padding: 0 4px;
+      cursor: pointer;
+      transition: filter 0.15s ease;
+    }
+
+    .bar-segment:last-child {
+      border-right: none;
+    }
+
+    .bar-segment:hover {
+      filter: brightness(0.95);
+    }
+
+    .era-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 0.55rem;
+      margin-top: 0.75rem;
+    }
+
+    .era-badge {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.5rem 0.7rem;
+      background: var(--bg-parchment);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .era-badge:hover {
+      border-color: var(--border-strong);
+      background: #ffffff;
+    }
+
+    .era-swatch {
+      width: 11px;
+      height: 28px;
+      border-radius: 3px;
+      flex-shrink: 0;
+      border: 1px solid rgba(31, 29, 26, 0.16);
+    }
+
+    .era-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .era-name-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.35rem;
+    }
+
+    .era-name {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .era-pct {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent-crimson);
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    .era-dates {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .distorted-wrapper {
+      margin-top: 1.15rem;
+      padding-top: 1rem;
+      border-top: 1px dashed var(--border-strong);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .distorted-note {
+      font-size: 0.78rem;
+      color: var(--accent-crimson);
+      margin-top: 0.45rem;
+    }
+
+    /* ==========================================================================
+       Interactive Timeline Explorer Controls & Readouts
+       ========================================================================== */
+    .readout-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .readout-pill {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      padding: 0.28rem 0.65rem;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .controls-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .zoom-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .icon-btn {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 0.35rem 0.7rem;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .icon-btn:hover {
+      background: var(--bg-subtle);
+    }
+
+    .slider-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      padding: 0.3rem 0.7rem;
+      border-radius: var(--radius-sm);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .slider-wrap input[type="range"] {
+      width: 150px;
+      accent-color: var(--accent-crimson);
+      cursor: pointer;
+    }
+
+    /* Canvas Container */
+    .canvas-shell {
+      position: relative;
+      width: 100%;
+      height: 400px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      background: #fdfbf7;
+      overflow: hidden;
+      touch-action: none; /* Enables smooth custom touch pan & pinch */
+      cursor: grab;
+    }
+
+    .canvas-shell:active {
+      cursor: grabbing;
+    }
+
+    .canvas-shell canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .canvas-hint {
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      background: rgba(253, 251, 247, 0.9);
+      border: 1px solid var(--border-light);
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      pointer-events: none;
+    }
+
+    /* Milestone Detail Card */
+    .milestone-panel {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      margin-top: 0.9rem;
+      padding: 0.85rem 1rem;
+      background: var(--bg-parchment);
+      border: 1px solid var(--border-light);
+      border-left: 4px solid var(--accent-crimson);
+      border-radius: var(--radius-sm);
+    }
+
+    .milestone-content {
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .milestone-date {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent-crimson);
+      margin-bottom: 0.15rem;
+    }
+
+    .milestone-title {
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.2rem;
+    }
+
+    .milestone-desc {
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+    }
+
+    /* Quick-Jump Bar */
+    .jump-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+      margin-top: 0.9rem;
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .jump-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-right: 0.2rem;
+    }
+
+    .jump-btn {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.35rem 0.7rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .jump-btn:hover {
+      border-color: var(--accent-crimson);
+      color: var(--accent-crimson);
+      background: #fffaf9;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 0.5rem;
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        padding: 1rem 0.85rem 2rem;
+      }
+      .card {
+        padding: 1rem;
+      }
+      .canvas-shell {
+        height: 350px;
+      }
+      .slider-wrap input[type="range"] {
+        width: 105px;
+      }
+    }
+
+    /* ==========================================================================
+       Print Stylesheet (Preserves Exact Colors & Scales on Paper)
+       ========================================================================== */
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      body {
+        background: #ffffff;
+      }
+      .container {
+        max-width: 100%;
+        padding: 0.25in;
+      }
+      .preset-bar,
+      .header-actions,
+      .controls-toolbar,
+      .jump-bar,
+      .canvas-hint,
+      #btnFocusMilestone {
+        display: none !important;
+      }
+      .card {
+        box-shadow: none;
+        border: 1px solid #cfc6b6;
+        break-inside: avoid;
+        padding: 0.9rem 1rem;
+        margin-bottom: 0.9rem;
+      }
+      .canvas-shell {
+        height: 340px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header & Preset Time Span Switcher -->
+    <header>
+      <div class="eyebrow">Linear Deep-Time Visualizer</div>
+      <h1>Human History: True Uniform Scale (Global &amp; Indian)</h1>
+      <p class="subtitle">
+        Compare the standard Global/Western and Indian historical classifications side by side on the exact same linear timeline—every pixel represents the exact same number of years.
+      </p>
+      <div class="preset-bar" id="presetBar" role="group" aria-label="Time span presets">
+        <!-- Populated by JS -->
+      </div>
+    </header>
+
+    <!-- Section 1: Dual Stacked Uniform Scales (Global & Indian) -->
+    <section class="card" aria-labelledby="overviewHeading">
+      <div class="section-header">
+        <h2 class="section-title" id="overviewHeading">Global vs. Indian Classification (True Linear Scale)</h2>
+        <div class="header-actions">
+          <label class="toggle-label">
+            <input type="checkbox" id="toggleDistorted" />
+            Compare with Distorted Chart
+          </label>
+          <button class="print-btn" id="btnPrint" type="button" title="Print this timeline">Print</button>
+        </div>
+      </div>
+
+      <!-- Global / Western Linear Scale Block -->
+      <div class="scale-block">
+        <div class="bar-group">
+          <div class="bar-label-row">
+            <span class="bar-title">Global / Western Historiography</span>
+            <span class="bar-range-note" id="globalBarRangeNote"></span>
+          </div>
+          <div class="proportion-bar" id="globalProportionBar" role="img" aria-label="Global true uniform linear scale"></div>
+          <div class="bar-axis-labels" id="globalAxisLabels"></div>
+        </div>
+        <div class="era-grid" id="globalEraGrid"></div>
+      </div>
+
+      <!-- Indian History Linear Scale Block -->
+      <div class="scale-block">
+        <div class="bar-group">
+          <div class="bar-label-row">
+            <span class="bar-title">Indian Historical Classification</span>
+            <span class="bar-range-note" id="indianBarRangeNote"></span>
+          </div>
+          <div class="proportion-bar" id="indianProportionBar" role="img" aria-label="Indian true uniform linear scale"></div>
+          <div class="bar-axis-labels" id="indianAxisLabels"></div>
+        </div>
+        <div class="era-grid" id="indianEraGrid"></div>
+      </div>
+
+      <!-- Optional Distorted Comparison Bar -->
+      <div class="distorted-wrapper hidden" id="distortedWrapper">
+        <div class="bar-label-row">
+          <span class="bar-title">Typical Distorted / Non-Linear Chart (For Comparison)</span>
+          <span class="bar-range-note">Uneven years per pixel — stretches recent centuries</span>
+        </div>
+        <div class="proportion-bar" id="distortedProportionBar" role="img" aria-label="Distorted non-linear timeline comparison"></div>
+        <p class="distorted-note">
+          Notice how distorted charts compress Prehistory into a small sliver while stretching the last 200 years to look as wide as millennia.
+        </p>
+      </div>
+    </section>
+
+    <!-- Section 2: Interactive Zoom & Pan Dual-Track Timeline -->
+    <section class="card" aria-labelledby="explorerHeading">
+      <div class="section-header">
+        <h2 class="section-title" id="explorerHeading">Interactive Uniform Timeline Explorer</h2>
+        <div class="readout-bar">
+          <span class="readout-pill" id="scaleReadout">100 px = <strong>—</strong></span>
+          <span class="readout-pill" id="rangeReadout">—</span>
+        </div>
+      </div>
+
+      <!-- Zoom & Pan Toolbar -->
+      <div class="controls-toolbar">
+        <div class="zoom-controls">
+          <button class="icon-btn" id="btnZoomOut" title="Zoom Out" aria-label="Zoom Out">−</button>
+          <div class="slider-wrap">
+            <span>Zoom</span>
+            <input type="range" id="zoomSlider" min="0" max="1000" value="0" aria-label="Logarithmic zoom level" />
+            <span id="zoomLevelLabel" style="min-width: 44px;">1.0×</span>
+          </div>
+          <button class="icon-btn" id="btnZoomIn" title="Zoom In" aria-label="Zoom In">+</button>
+          <button class="icon-btn" id="btnReset" title="Reset Zoom">Reset</button>
+        </div>
+        <div style="font-size: 0.78rem; color: var(--text-muted);">
+          Scroll to zoom at cursor · Drag to pan · Click pins for details
+        </div>
+      </div>
+
+      <!-- High-DPI Responsive Timeline Canvas -->
+      <div class="canvas-shell" id="canvasShell">
+        <canvas id="timelineCanvas"></canvas>
+        <div class="canvas-hint">Uniform Linear Axis</div>
+      </div>
+
+      <!-- Selected / Hovered Milestone Detail Card -->
+      <div class="milestone-panel" id="milestonePanel">
+        <div class="milestone-content">
+          <div class="milestone-date" id="msDate">Interactive Milestone</div>
+          <div class="milestone-title" id="msTitle">Hover or click any pin on the timeline</div>
+          <div class="milestone-desc" id="msDesc">
+            Use the zoom slider, mouse wheel, or Quick-Jump buttons below to explore how densely modern events cluster on a true linear scale.
+          </div>
+        </div>
+        <button class="jump-btn" id="btnFocusMilestone" style="display: none;">Zoom to Event</button>
+      </div>
+
+      <!-- Quick-Jump Navigation Buttons -->
+      <div class="jump-bar">
+        <span class="jump-label">Quick Jump:</span>
+        <button class="jump-btn" data-jump="sapiens">Homo sapiens</button>
+        <button class="jump-btn" data-jump="mehrgarh">Mehrgarh &amp; Farming</button>
+        <button class="jump-btn" data-jump="indus">Indus Valley &amp; Pyramids</button>
+        <button class="jump-btn" data-jump="classical">Classical / Ashoka</button>
+        <button class="jump-btn" data-jump="medieval">Medieval / Mughal</button>
+        <button class="jump-btn" data-jump="modern">Modern India &amp; World</button>
+      </div>
+    </section>
+
+    <footer>
+      Dates use astronomical/historical linear spacing (e.g., 3000 BCE = −3,000; 2026 CE = +2,026). All calculations run locally in your browser.
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ========================================================================
+         1. Core Historical Data & Era Definitions
+         ======================================================================== */
+      const CURRENT_YEAR = 2026;
+      const MAX_ZOOM = 500; // Maximum zoom multiplier for the slider
+
+      const GLOBAL_ERAS = [
+        {
+          id: 'g-prehistory',
+          name: 'Prehistory',
+          start: -300000,
+          end: -3000,
+          color: '#e5cfa0',
+          distortedWeight: 14
+        },
+        {
+          id: 'g-ancient',
+          name: 'Ancient',
+          start: -3000,
+          end: 500,
+          color: '#e8b8a4',
+          distortedWeight: 26
+        },
+        {
+          id: 'g-medieval',
+          name: 'Medieval',
+          start: 500,
+          end: 1500,
+          color: '#dfb3b3',
+          distortedWeight: 21
+        },
+        {
+          id: 'g-early-modern',
+          name: 'Early Modern',
+          start: 1500,
+          end: 1800,
+          color: '#bdd5cd',
+          distortedWeight: 17
+        },
+        {
+          id: 'g-modern',
+          name: 'Modern',
+          start: 1800,
+          end: CURRENT_YEAR,
+          color: '#b8cbe0',
+          distortedWeight: 22
+        }
+      ];
+
+      const INDIAN_ERAS = [
+        {
+          id: 'i-prehistory',
+          name: 'Prehistory',
+          start: -300000,
+          end: -3300,
+          color: '#e6d2a2'
+        },
+        {
+          id: 'i-proto',
+          name: 'Proto-History (Indus & Vedic)',
+          shortName: 'Proto-History',
+          start: -3300,
+          end: -600,
+          color: '#e2a57a'
+        },
+        {
+          id: 'i-ancient',
+          name: 'Ancient India',
+          start: -600,
+          end: 700,
+          color: '#e6c26e'
+        },
+        {
+          id: 'i-medieval',
+          name: 'Medieval India',
+          start: 700,
+          end: 1750,
+          color: '#d49a9a'
+        },
+        {
+          id: 'i-modern',
+          name: 'Modern India',
+          start: 1750,
+          end: CURRENT_YEAR,
+          color: '#9cb8c9'
+        }
+      ];
+
+      const PRESETS = [
+        { id: '300k', label: '300,000 Years (Homo sapiens)', start: -300000, end: CURRENT_YEAR },
+        { id: '125k', label: '125,000 Years', start: -123000, end: CURRENT_YEAR },
+        { id: '10k',  label: '10,000 Years (Agriculture to Present)', start: -8000, end: CURRENT_YEAR },
+        { id: '5k',   label: '5,000 Years (Recorded History)', start: -3000, end: CURRENT_YEAR }
+      ];
+
+      const MILESTONES = [
+        { year: -300000, dateLabel: '~300,000 BCE', title: 'Earliest Homo sapiens', desc: 'Anatomically modern humans emerge in Africa (e.g., Jebel Irhoud).' },
+        { year: -40000,  dateLabel: '~40,000 BCE',  title: 'Bhimbetka & Lascaux Cave Art', desc: 'Early rock art and symbolic painting flourish across South Asia and Europe.' },
+        { year: -7000,   dateLabel: '~7,000 BCE',   title: 'Mehrgarh Farming Settlement', desc: 'One of the earliest Neolithic farming and herding villages in South Asia.' },
+        { year: -2560,   dateLabel: '~2,560 BCE',   title: 'Great Pyramid of Giza', desc: 'Constructed for Pharaoh Khufu during Egypt’s Old Kingdom.' },
+        { year: -2500,   dateLabel: '~2,500 BCE',   title: 'Indus Valley Urban Peak', desc: 'Planned brick cities like Mohenjo-daro, Harappa, and Dholavira flourish.' },
+        { year: -1500,   dateLabel: '~1,500 BCE',   title: 'Early Vedic Period (Rigveda)', desc: 'Composition of the Rigveda begins in northwestern South Asia.' },
+        { year: -500,    dateLabel: '~500 BCE',     title: 'Gautama Buddha & Mahavira', desc: 'Second urbanisation in the Ganga plains and the rise of Buddhism and Jainism.' },
+        { year: -260,    dateLabel: '~260 BCE',     title: 'Emperor Ashoka & Maurya Empire', desc: 'Ashoka unites most of the Indian subcontinent and issues Brahmi rock edicts.' },
+        { year: 400,     dateLabel: '~400 CE',      title: 'Gupta Golden Age', desc: 'Classical Sanskrit literature, astronomy, and the mathematical concept of zero peak.' },
+        { year: 1000,    dateLabel: '~1000 CE',     title: 'Chola Maritime Empire', desc: 'Rajaraja and Rajendra Chola expand South Indian trade and temple architecture.' },
+        { year: 1653,    dateLabel: '1653 CE',      title: 'Taj Mahal Completed', desc: 'Mughal Emperor Shah Jahan completes the white marble mausoleum in Agra.' },
+        { year: 1947,    dateLabel: '1947 CE',      title: 'Indian Independence', desc: 'India gains independence from British colonial rule on 15 August 1947.' },
+        { year: 2026,    dateLabel: '2026 CE',      title: 'Present Day', desc: 'Today—sitting at the far right edge of deep time.' }
+      ];
+
+      /* ========================================================================
+         2. Application State
+         ======================================================================== */
+      let state = {
+        preset: PRESETS[2], // Default: 10,000 Years so both Global & Indian eras are immediately vivid
+        viewStart: PRESETS[2].start,
+        viewEnd: PRESETS[2].end,
+        hoveredMilestone: null,
+        selectedMilestone: MILESTONES[4], // Default highlight: Indus Valley Urban Peak
+        hoverX: null,
+        isDragging: false,
+        dragStartX: 0,
+        dragStartViewStart: 0,
+        dragStartViewEnd: 0,
+        pinHitboxes: [],
+        animFrameId: null
+      };
+
+      /* ========================================================================
+         3. DOM References
+         ======================================================================== */
+      const presetBar = document.getElementById('presetBar');
+      const globalProportionBar = document.getElementById('globalProportionBar');
+      const globalAxisLabels = document.getElementById('globalAxisLabels');
+      const globalEraGrid = document.getElementById('globalEraGrid');
+      const globalBarRangeNote = document.getElementById('globalBarRangeNote');
+
+      const indianProportionBar = document.getElementById('indianProportionBar');
+      const indianAxisLabels = document.getElementById('indianAxisLabels');
+      const indianEraGrid = document.getElementById('indianEraGrid');
+      const indianBarRangeNote = document.getElementById('indianBarRangeNote');
+
+      const distortedProportionBar = document.getElementById('distortedProportionBar');
+      const distortedWrapper = document.getElementById('distortedWrapper');
+      const toggleDistorted = document.getElementById('toggleDistorted');
+
+      const canvasShell = document.getElementById('canvasShell');
+      const canvas = document.getElementById('timelineCanvas');
+      const ctx = canvas.getContext('2d');
+
+      const zoomSlider = document.getElementById('zoomSlider');
+      const zoomLevelLabel = document.getElementById('zoomLevelLabel');
+      const btnZoomIn = document.getElementById('btnZoomIn');
+      const btnZoomOut = document.getElementById('btnZoomOut');
+      const btnReset = document.getElementById('btnReset');
+      const scaleReadout = document.getElementById('scaleReadout');
+      const rangeReadout = document.getElementById('rangeReadout');
+
+      const msDate = document.getElementById('msDate');
+      const msTitle = document.getElementById('msTitle');
+      const msDesc = document.getElementById('msDesc');
+      const btnFocusMilestone = document.getElementById('btnFocusMilestone');
+      const btnPrint = document.getElementById('btnPrint');
+      /* ========================================================================
+         4. Formatting & Math Helpers
+         ======================================================================== */
+      function formatYear(year) {
+        const rounded = Math.round(year);
+        if (rounded < 0) {
+          return Math.abs(rounded).toLocaleString() + ' BCE';
+        }
+        if (rounded === 0) return '1 CE';
+        return rounded.toLocaleString() + ' CE';
+      }
+
+      function formatShortYear(year) {
+        const rounded = Math.round(year);
+        const abs = Math.abs(rounded);
+        if (abs >= 10000 && abs % 1000 === 0) {
+          return (abs / 1000) + 'k ' + (rounded < 0 ? 'BCE' : 'CE');
+        }
+        if (rounded < 0) return abs.toLocaleString() + ' BCE';
+        if (rounded === 0) return '1 CE';
+        return rounded.toLocaleString() + ' CE';
+      }
+
+      function formatDuration(years) {
+        if (years >= 100) return Math.round(years).toLocaleString() + ' yrs';
+        if (years >= 10) return years.toFixed(1) + ' yrs';
+        return years.toFixed(2) + ' yrs';
+      }
+
+      function formatPercent(pct) {
+        if (pct >= 10) return pct.toFixed(1) + '%';
+        if (pct >= 1) return pct.toFixed(2) + '%';
+        if (pct >= 0.01) return pct.toFixed(2) + '%';
+        return '<0.01%';
+      }
+
+      // Convert between zoom multiplier [1 .. MAX_ZOOM] and slider [0 .. 1000] logarithmically
+      function zoomToSlider(zoom) {
+        const clamped = Math.max(1, Math.min(MAX_ZOOM, zoom));
+        return Math.round((Math.log(clamped) / Math.log(MAX_ZOOM)) * 1000);
+      }
+
+      function sliderToZoom(val) {
+        return Math.pow(MAX_ZOOM, val / 1000);
+      }
+
+      function getCurrentZoom() {
+        const fullSpan = state.preset.end - state.preset.start;
+        const currentSpan = state.viewEnd - state.viewStart;
+        return fullSpan / Math.max(1, currentSpan);
+      }
+
+      function clampView(start, end) {
+        const minSpan = (state.preset.end - state.preset.start) / MAX_ZOOM;
+        const maxSpan = state.preset.end - state.preset.start;
+        let span = Math.max(minSpan, Math.min(maxSpan, end - start));
+
+        let s = start;
+        let e = start + span;
+        if (s < state.preset.start) {
+          s = state.preset.start;
+          e = s + span;
+        }
+        if (e > state.preset.end) {
+          e = state.preset.end;
+          s = e - span;
+        }
+        return [s, e];
+      }
+
+      /* ========================================================================
+         5. Smooth Animated Camera Transitions
+         ======================================================================== */
+      function animateViewTo(targetStart, targetEnd, duration = 450) {
+        if (state.animFrameId) cancelAnimationFrame(state.animFrameId);
+        const [clampedStart, clampedEnd] = clampView(targetStart, targetEnd);
+        const initialStart = state.viewStart;
+        const initialEnd = state.viewEnd;
+        const startTime = performance.now();
+
+        function step(now) {
+          const t = Math.min(1, (now - startTime) / duration);
+          // Cubic ease-out
+          const ease = 1 - Math.pow(1 - t, 3);
+          state.viewStart = initialStart + (clampedStart - initialStart) * ease;
+          state.viewEnd = initialEnd + (clampedEnd - initialEnd) * ease;
+          syncControlsAndDraw();
+          if (t < 1) {
+            state.animFrameId = requestAnimationFrame(step);
+          } else {
+            state.animFrameId = null;
+          }
+        }
+        state.animFrameId = requestAnimationFrame(step);
+      }
+
+      /* ========================================================================
+         6. Render Presets & Overview Bars
+         ======================================================================== */
+      function renderPresets() {
+        presetBar.innerHTML = '';
+        PRESETS.forEach((p) => {
+          const btn = document.createElement('button');
+          btn.className = 'preset-btn' + (p.id === state.preset.id ? ' active' : '');
+          btn.textContent = p.label;
+          btn.setAttribute('aria-pressed', p.id === state.preset.id ? 'true' : 'false');
+          btn.addEventListener('click', () => {
+            if (state.animFrameId) cancelAnimationFrame(state.animFrameId);
+            state.preset = p;
+            state.viewStart = p.start;
+            state.viewEnd = p.end;
+            renderPresets();
+            renderOverview();
+            syncControlsAndDraw();
+          });
+          presetBar.appendChild(btn);
+        });
+      }
+
+      function renderScaleSection(eras, barEl, axisEl, gridEl, spanStart, spanEnd) {
+        const totalYears = spanEnd - spanStart;
+        barEl.innerHTML = '';
+        gridEl.innerHTML = '';
+
+        // Build a true uniform ruler directly below the overview bar
+        const majorStep = chooseTickInterval(totalYears, 760);
+        const minorStep = majorStep / 2;
+        const pctOf = (yr) => ((yr - spanStart) / totalYears) * 100;
+
+        let blocksHtml = '';
+        const firstBlock = Math.floor(spanStart / minorStep) * minorStep;
+        let blockIdx = Math.round(firstBlock / minorStep);
+        for (let yr = firstBlock; yr < spanEnd; yr += minorStep) {
+          const bStart = Math.max(spanStart, yr);
+          const bEnd = Math.min(spanEnd, yr + minorStep);
+          if (bEnd > bStart) {
+            const left = pctOf(bStart);
+            const w = pctOf(bEnd) - left;
+            const bg = Math.abs(blockIdx) % 2 === 0 ? '#2b2926' : '#f3efe8';
+            blocksHtml += `<div class="overview-ruler-block" style="left:${left}%;width:${w}%;background:${bg};"></div>`;
+          }
+          blockIdx++;
+        }
+
+        let ticksHtml = '';
+        const firstMinor = Math.ceil(spanStart / minorStep) * minorStep;
+        for (let yr = firstMinor; yr <= spanEnd; yr += minorStep) {
+          const pct = pctOf(yr);
+          const isMajor = Math.abs(yr % majorStep) < 0.001;
+          ticksHtml += `<div class="overview-tick ${isMajor ? 'major' : 'minor'}" style="left:${pct}%;"></div>`;
+          if (isMajor && pct >= 4 && pct <= 96) {
+            ticksHtml += `<span class="overview-tick-label" style="left:${pct}%;">${formatShortYear(yr)}</span>`;
+          }
+        }
+
+        axisEl.innerHTML = `
+          <div class="overview-ruler-strip">${blocksHtml}</div>
+          <div class="overview-ruler-ticks">${ticksHtml}</div>
+          <div class="overview-ruler-meta">
+            <span>${formatYear(spanStart)}</span>
+            <span>Scale: 1 block = ${formatDuration(minorStep)} · Major tick = ${formatDuration(majorStep)}</span>
+            <span>${formatYear(spanEnd)}</span>
+          </div>
+        `;
+
+        const activeEras = eras.map((era) => {
+          const s = Math.max(era.start, spanStart);
+          const e = Math.min(era.end, spanEnd);
+          const duration = Math.max(0, e - s);
+          const pct = (duration / totalYears) * 100;
+          return { ...era, clippedStart: s, clippedEnd: e, duration, pct };
+        }).filter((e) => e.duration > 0);
+
+        activeEras.forEach((era) => {
+          const displayLabel = era.shortName || era.name;
+          const seg = document.createElement('div');
+          seg.className = 'bar-segment';
+          seg.style.width = era.pct + '%';
+          seg.style.backgroundColor = era.color;
+          seg.title = `${era.name}: ${era.duration.toLocaleString()} years (${formatPercent(era.pct)}) — Click to zoom`;
+          if (era.pct >= 8) {
+            seg.innerHTML = `<span>${displayLabel} (${formatPercent(era.pct)})</span>`;
+          }
+          seg.addEventListener('click', () => zoomToEra(era));
+          barEl.appendChild(seg);
+
+          const badge = document.createElement('div');
+          badge.className = 'era-badge';
+          badge.title = `Click to zoom to ${era.name}`;
+          badge.innerHTML = `
+            <div class="era-swatch" style="background:${era.color};"></div>
+            <div class="era-info">
+              <div class="era-name-row">
+                <span class="era-name">${era.name}</span>
+                <span class="era-pct">${formatPercent(era.pct)}</span>
+              </div>
+              <div class="era-dates">${formatShortYear(era.clippedStart)} – ${formatShortYear(era.clippedEnd)}</div>
+            </div>
+          `;
+          badge.addEventListener('click', () => zoomToEra(era));
+          gridEl.appendChild(badge);
+        });
+
+        return activeEras;
+      }
+
+      function renderOverview() {
+        const spanStart = state.preset.start;
+        const spanEnd = state.preset.end;
+        const totalYears = spanEnd - spanStart;
+
+        globalBarRangeNote.textContent = `${formatYear(spanStart)} – ${formatYear(spanEnd)} (${totalYears.toLocaleString()} years)`;
+        indianBarRangeNote.textContent = `${formatYear(spanStart)} – ${formatYear(spanEnd)} (vertically aligned)`;
+
+        const activeGlobal = renderScaleSection(GLOBAL_ERAS, globalProportionBar, globalAxisLabels, globalEraGrid, spanStart, spanEnd);
+        renderScaleSection(INDIAN_ERAS, indianProportionBar, indianAxisLabels, indianEraGrid, spanStart, spanEnd);
+
+        // Render optional distorted bar
+        distortedProportionBar.innerHTML = '';
+        const totalDistortedWeight = activeGlobal.reduce((acc, e) => acc + (e.distortedWeight || 20), 0);
+        activeGlobal.forEach((era) => {
+          const distPct = ((era.distortedWeight || 20) / totalDistortedWeight) * 100;
+          const dSeg = document.createElement('div');
+          dSeg.className = 'bar-segment';
+          dSeg.style.width = distPct + '%';
+          dSeg.style.backgroundColor = era.color;
+          dSeg.title = `Distorted view gives ${era.name} ~${distPct.toFixed(0)}% width`;
+          dSeg.innerHTML = `<span>${era.name}</span>`;
+          distortedProportionBar.appendChild(dSeg);
+        });
+      }
+
+      function zoomToEra(era) {
+        const pad = Math.max((era.clippedEnd - era.clippedStart) * 0.12, 20);
+        animateViewTo(era.clippedStart - pad, era.clippedEnd + pad);
+      }
+
+      /* ========================================================================
+         7. Canvas Rendering (High-DPI Uniform Linear Timeline)
+         ======================================================================== */
+      function resizeCanvas() {
+        const rect = canvasShell.getBoundingClientRect();
+        const dpr = window.devicePixelRatio || 1;
+        canvas.width = Math.max(1, Math.floor(rect.width * dpr));
+        canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        drawTimeline();
+      }
+
+      function chooseTickInterval(visibleYears, widthPx) {
+        const desiredTicks = Math.max(4, Math.floor(widthPx / 115));
+        const rawStep = visibleYears / desiredTicks;
+        const niceSteps = [
+          1, 2, 5, 10, 20, 25, 50, 100, 200, 250, 500,
+          1000, 2000, 5000, 10000, 20000, 25000, 50000, 100000
+        ];
+        for (let i = 0; i < niceSteps.length; i++) {
+          if (niceSteps[i] >= rawStep) return niceSteps[i];
+        }
+        return 100000;
+      }
+
+      // Choose intuitive ruler subdivisions (minor & half-step ticks) for any major step
+      function getSubdivisions(step, majorPx) {
+        if (step <= 1) return 1;
+        const magnitude = Math.pow(10, Math.floor(Math.log10(step)));
+        const leading = Math.round(step / magnitude);
+
+        if (leading === 2) {
+          // e.g., 2,000 yrs -> 10 parts (200 yrs, midpoint at 1,000) or 4 parts (500 yrs, midpoint at 1,000)
+          if (majorPx >= 110) return 10;
+          if (majorPx >= 52) return 4;
+          return 2;
+        }
+        if (leading === 5) {
+          // e.g., 5,000 yrs -> 5 parts (1,000 yrs each) or 10 parts (500 yrs each)
+          if (majorPx >= 130) return 10;
+          if (majorPx >= 50) return 5;
+          return 2;
+        }
+        // Leading 1 or 2.5 (e.g., 1,000 or 250)
+        if (step % 25 === 0 && leading !== 1) {
+          return majorPx >= 60 ? 5 : 2;
+        }
+        if (majorPx >= 95) return 10;
+        if (majorPx >= 48) return 5;
+        return 2;
+      }
+
+      // Pick a nice round year span for the graphical scale bar (~70px to 150px wide)
+      function chooseScaleBarYears(visibleYears, widthPx) {
+        const targetYears = (visibleYears / Math.max(1, widthPx)) * 105;
+        const niceVals = [
+          1, 2, 5, 10, 20, 25, 50, 100, 200, 250, 500,
+          1000, 2000, 2500, 5000, 10000, 20000, 25000, 50000, 100000
+        ];
+        let best = niceVals[0];
+        let bestDiff = Infinity;
+        for (let i = 0; i < niceVals.length; i++) {
+          const px = (niceVals[i] / visibleYears) * widthPx;
+          if (px >= 55 && px <= 165) {
+            const diff = Math.abs(niceVals[i] - targetYears);
+            if (diff < bestDiff) {
+              bestDiff = diff;
+              best = niceVals[i];
+            }
+          }
+        }
+        return best;
+      }
+
+      function drawTimeline() {
+        const width = canvasShell.clientWidth;
+        const height = canvasShell.clientHeight;
+        if (width <= 0 || height <= 0) return;
+
+        ctx.clearRect(0, 0, width, height);
+
+        const viewSpan = state.viewEnd - state.viewStart;
+        const yearToX = (y) => ((y - state.viewStart) / viewSpan) * width;
+
+        // Strictly separated vertical lanes:
+        // 1. Top lane (0 .. globalBandTop): Milestone pins & floating tooltips
+        // 2. Middle lane (globalBandTop .. axisY): Dual stacked era bars (Global on top, Indian directly below)
+        // 3. Bottom lane (axisY .. height): Alternating uniform ruler bar + ticks + date labels
+        const bottomBandHeight = 68;
+        const scaleStripHeight = 9;
+        const stripHeight = 32;
+        const axisY = height - bottomBandHeight;
+        const ticksBaseY = axisY + scaleStripHeight;
+        const indianBandTop = axisY - stripHeight;
+        const globalBandTop = indianBandTop - stripHeight;
+
+        // Clean background strip for the bottom date-label lane
+        ctx.fillStyle = '#faf7f0';
+        ctx.fillRect(0, axisY, width, bottomBandHeight);
+
+        // Helper to draw a single era strip
+        function drawEraStrip(eras, topY, h, tagText) {
+          eras.forEach((era) => {
+            const x1 = Math.max(0, yearToX(era.start));
+            const x2 = Math.min(width, yearToX(era.end));
+            if (x2 <= x1) return;
+
+            ctx.fillStyle = era.color;
+            ctx.fillRect(x1, topY, x2 - x1, h);
+
+            // Subtle era boundary line
+            ctx.strokeStyle = 'rgba(31, 29, 26, 0.2)';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(x1, topY);
+            ctx.lineTo(x1, topY + h);
+            ctx.stroke();
+
+            // Era label if wide enough
+            const segW = x2 - x1;
+            const label = era.shortName || era.name;
+            ctx.font = '700 11px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+            const textW = ctx.measureText(label).width;
+            if (segW > textW + 14) {
+              ctx.fillStyle = 'rgba(31, 29, 26, 0.85)';
+              ctx.textAlign = 'center';
+              ctx.textBaseline = 'middle';
+              ctx.fillText(label, x1 + segW / 2, topY + h / 2);
+            }
+          });
+
+          // Track label pill anchored on the left edge of the strip
+          ctx.font = '700 9.5px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+          const tagW = ctx.measureText(tagText).width + 10;
+          ctx.fillStyle = 'rgba(31, 29, 26, 0.72)';
+          ctx.beginPath();
+          ctx.roundRect(6, topY + 6, tagW, 18, 4);
+          ctx.fill();
+          ctx.fillStyle = '#faf8f5';
+          ctx.textAlign = 'left';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(tagText, 11, topY + 15);
+        }
+
+        // 1. Draw Dual Stacked Era Strips (Global on top, Indian directly below)
+        drawEraStrip(GLOBAL_ERAS, globalBandTop, stripHeight, 'GLOBAL');
+        drawEraStrip(INDIAN_ERAS, indianBandTop, stripHeight, 'INDIAN');
+
+        // Crisp separator & framing borders around the dual era tracks
+        ctx.strokeStyle = '#2b2926';
+        ctx.lineWidth = 1.25;
+        ctx.beginPath();
+        ctx.moveTo(0, globalBandTop);
+        ctx.lineTo(width, globalBandTop);
+        ctx.moveTo(0, indianBandTop);
+        ctx.lineTo(width, indianBandTop);
+        ctx.moveTo(0, axisY);
+        ctx.lineTo(width, axisY);
+        ctx.stroke();
+
+        // 2. Uniform Ruler Scale: Alternating Block Strip + Minor, Midpoint & Major Ticks
+        const step = chooseTickInterval(viewSpan, width);
+        const majorPx = (step / viewSpan) * width;
+        const subdivisions = getSubdivisions(step, majorPx);
+        const minorStep = step / subdivisions;
+        const firstMajorTick = Math.floor(state.viewStart / step) * step;
+
+        // Draw crisp alternating black/parchment uniform scale bar directly below the Indian strip
+        const firstBlockYr = Math.floor(state.viewStart / minorStep) * minorStep;
+        let blockIndex = Math.round(firstBlockYr / minorStep);
+        for (let yr = firstBlockYr; yr < state.viewEnd + minorStep; yr += minorStep) {
+          const bx1 = Math.max(0, yearToX(yr));
+          const bx2 = Math.min(width, yearToX(yr + minorStep));
+          if (bx2 > bx1) {
+            ctx.fillStyle = Math.abs(blockIndex) % 2 === 0 ? '#2b2926' : '#f3efe8';
+            ctx.fillRect(bx1, axisY, bx2 - bx1, scaleStripHeight);
+          }
+          blockIndex++;
+        }
+
+        // Crisp bottom border under the alternating ruler strip
+        ctx.strokeStyle = '#2b2926';
+        ctx.lineWidth = 1.25;
+        ctx.beginPath();
+        ctx.moveTo(0, ticksBaseY);
+        ctx.lineTo(width, ticksBaseY);
+        ctx.stroke();
+
+        // First pass: draw ruler minor & midpoint ticks across the visible range
+        for (let yr = firstMajorTick; yr <= state.viewEnd + step; yr += step) {
+          for (let sub = 1; sub < subdivisions; sub++) {
+            const subYr = yr + sub * minorStep;
+            if (subYr < state.viewStart || subYr > state.viewEnd) continue;
+            const sx = yearToX(subYr);
+            if (sx < 0 || sx > width) continue;
+
+            const isMidpoint = subdivisions % 2 === 0 && sub === subdivisions / 2;
+
+            // Subtle dashed vertical guide at midpoint (e.g. 1,000 BCE between 2,000 BCE and 1 CE)
+            if (isMidpoint) {
+              ctx.save();
+              ctx.setLineDash([3, 4]);
+              ctx.strokeStyle = 'rgba(31, 29, 26, 0.09)';
+              ctx.lineWidth = 1;
+              ctx.beginPath();
+              ctx.moveTo(sx, 0);
+              ctx.lineTo(sx, globalBandTop);
+              ctx.stroke();
+              ctx.restore();
+            }
+
+            // Ruler tick mark extending downward from ticksBaseY
+            ctx.strokeStyle = isMidpoint ? '#5c564d' : 'rgba(74, 69, 62, 0.45)';
+            ctx.lineWidth = isMidpoint ? 1.25 : 1;
+            ctx.beginPath();
+            ctx.moveTo(sx, ticksBaseY);
+            ctx.lineTo(sx, ticksBaseY + (isMidpoint ? 8 : 4));
+            ctx.stroke();
+          }
+        }
+
+        // Second pass: draw major ticks, gridlines & primary date labels
+        ctx.font = '600 11.5px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'top';
+
+        let lastLabelRight = -Infinity;
+        const minLabelGap = 14;
+        const placedMajorLabelBoxes = [];
+
+        for (let yr = Math.ceil(state.viewStart / step) * step; yr <= state.viewEnd; yr += step) {
+          const x = yearToX(yr);
+          if (x < 0 || x > width) continue;
+
+          // Subtle vertical gridline in top lane
+          ctx.strokeStyle = 'rgba(31, 29, 26, 0.08)';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(x, 0);
+          ctx.lineTo(x, globalBandTop);
+          ctx.stroke();
+
+          // Tall major tick mark extending downward from ticksBaseY
+          ctx.strokeStyle = '#2b2926';
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.moveTo(x, ticksBaseY);
+          ctx.lineTo(x, ticksBaseY + 12);
+          ctx.stroke();
+
+          // Collision-avoidance check for major date label
+          const label = formatShortYear(yr);
+          const labelW = ctx.measureText(label).width;
+          const halfW = labelW / 2;
+          const leftEdge = x - halfW;
+          const rightEdge = x + halfW;
+
+          if (leftEdge >= 6 && rightEdge <= width - 6 && leftEdge >= lastLabelRight + minLabelGap) {
+            ctx.fillStyle = '#1f1d1a';
+            ctx.fillText(label, x, ticksBaseY + 15);
+            lastLabelRight = rightEdge;
+            placedMajorLabelBoxes.push({ left: leftEdge - 8, right: rightEdge + 8 });
+          }
+        }
+
+        // Third pass: render lighter midpoint labels (e.g. 1,000 BCE) wherever they fit cleanly
+        if (subdivisions % 2 === 0 && majorPx >= 115) {
+          ctx.font = '500 10px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'top';
+          ctx.fillStyle = '#756e64';
+
+          for (let yr = firstMajorTick; yr <= state.viewEnd; yr += step) {
+            const midYr = yr + step / 2;
+            if (midYr < state.viewStart || midYr > state.viewEnd) continue;
+            const mx = yearToX(midYr);
+            const midLabel = formatShortYear(midYr);
+            const halfW = ctx.measureText(midLabel).width / 2;
+            const leftEdge = mx - halfW;
+            const rightEdge = mx + halfW;
+
+            if (leftEdge < 8 || rightEdge > width - 8) continue;
+            const collides = placedMajorLabelBoxes.some(
+              (b) => !(rightEdge < b.left || leftEdge > b.right)
+            );
+            if (!collides) {
+              ctx.fillText(midLabel, mx, ticksBaseY + 16);
+            }
+          }
+        }
+
+        // 3. Plot Interactive Milestone Pins Strictly Above the Dual Axis
+        state.pinHitboxes = [];
+        const visibleMilestones = MILESTONES.filter(
+          (m) => m.year >= state.preset.start && m.year <= state.preset.end
+        );
+
+        const levels = [globalBandTop - 36, globalBandTop - 74, globalBandTop - 112, globalBandTop - 150];
+        const lastXAtLevel = [-999, -999, -999, -999];
+
+        visibleMilestones.forEach((m) => {
+          const x = yearToX(m.year);
+          if (x < -20 || x > width + 20) return;
+
+          let chosenLevel = 0;
+          for (let l = 0; l < levels.length; l++) {
+            if (x - lastXAtLevel[l] > 26) {
+              chosenLevel = l;
+              break;
+            }
+            chosenLevel = l;
+          }
+          lastXAtLevel[chosenLevel] = x;
+          const pinY = levels[chosenLevel];
+
+          const isSelected = state.selectedMilestone && state.selectedMilestone.year === m.year;
+          const isHovered = state.hoveredMilestone && state.hoveredMilestone.year === m.year;
+
+          ctx.strokeStyle = isSelected || isHovered ? '#9e2a2b' : 'rgba(31, 29, 26, 0.45)';
+          ctx.lineWidth = isSelected || isHovered ? 2 : 1.2;
+          ctx.beginPath();
+          ctx.moveTo(x, globalBandTop);
+          ctx.lineTo(x, pinY);
+          ctx.stroke();
+
+          const radius = isSelected || isHovered ? 7 : 5.5;
+          ctx.beginPath();
+          ctx.arc(x, pinY, radius, 0, Math.PI * 2);
+          ctx.fillStyle = isSelected || isHovered ? '#9e2a2b' : '#ffffff';
+          ctx.fill();
+          ctx.lineWidth = 2;
+          ctx.strokeStyle = isSelected || isHovered ? '#631718' : '#2b2926';
+          ctx.stroke();
+
+          state.pinHitboxes.push({ milestone: m, x, y: pinY, r: 13 });
+        });
+
+        // Draw floating label for hovered or selected pin on top
+        const activePin = state.hoveredMilestone || state.selectedMilestone;
+        if (activePin) {
+          const hit = state.pinHitboxes.find((h) => h.milestone.year === activePin.year);
+          if (hit) {
+            const labelText = `${activePin.dateLabel} · ${activePin.title}`;
+            ctx.font = '600 11.5px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+            const textW = ctx.measureText(labelText).width;
+            const padX = 9;
+            const boxW = textW + padX * 2;
+            const boxH = 24;
+            let boxX = hit.x - boxW / 2;
+            boxX = Math.max(8, Math.min(width - boxW - 8, boxX));
+            const boxY = Math.max(8, hit.y - boxH - 12);
+
+            ctx.fillStyle = '#1f1d1a';
+            ctx.beginPath();
+            ctx.roundRect(boxX, boxY, boxW, boxH, 5);
+            ctx.fill();
+
+            ctx.fillStyle = '#faf8f5';
+            ctx.textAlign = 'left';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(labelText, boxX + padX, boxY + boxH / 2);
+          }
+        }
+
+        // 4. Graphical Map-Style Scale Bar in Top-Left Corner
+        const scaleYears = chooseScaleBarYears(viewSpan, width);
+        const scaleBarPx = Math.max(40, (scaleYears / viewSpan) * width);
+        const sbX = 12;
+        const sbY = 10;
+        const sbPadX = 10;
+        const sbLabel = `${formatDuration(scaleYears)}  ·  1 block = ${formatDuration(minorStep)}`;
+        ctx.font = '700 10.5px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+        const sbTextW = ctx.measureText(sbLabel).width;
+        const sbBoxW = Math.max(scaleBarPx, sbTextW) + sbPadX * 2;
+        const sbBoxH = 34;
+
+        ctx.fillStyle = 'rgba(253, 251, 247, 0.94)';
+        ctx.strokeStyle = '#e5dfd3';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.roundRect(sbX, sbY, sbBoxW, sbBoxH, 7);
+        ctx.fill();
+        ctx.stroke();
+
+        // Scale bar label (e.g., "1,000 yrs · 1 block = 200 yrs")
+        ctx.fillStyle = '#2b2926';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'top';
+        ctx.fillText(sbLabel, sbX + sbBoxW / 2, sbY + 5);
+
+        // Crisp ruler bracket centered inside the box
+        const lineY = sbY + 24;
+        const lineStart = sbX + (sbBoxW - scaleBarPx) / 2;
+        const lineEnd = lineStart + scaleBarPx;
+        const lineMid = (lineStart + lineEnd) / 2;
+
+        ctx.strokeStyle = '#2b2926';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(lineStart, lineY - 5);
+        ctx.lineTo(lineStart, lineY);
+        ctx.lineTo(lineEnd, lineY);
+        ctx.lineTo(lineEnd, lineY - 5);
+        ctx.moveTo(lineMid, lineY - 3.5);
+        ctx.lineTo(lineMid, lineY);
+        ctx.stroke();
+
+        // 5. Interactive Hover Crosshair & Exact Year Readout Pill on Axis
+        if (state.hoverX !== null && !state.isDragging && state.hoverX >= 0 && state.hoverX <= width) {
+          const hx = state.hoverX;
+          const hoverYear = state.viewStart + (hx / width) * viewSpan;
+
+          ctx.save();
+          ctx.setLineDash([4, 3]);
+          ctx.strokeStyle = 'rgba(158, 42, 43, 0.55)';
+          ctx.lineWidth = 1.25;
+          ctx.beginPath();
+          ctx.moveTo(hx, 0);
+          ctx.lineTo(hx, axisY);
+          ctx.stroke();
+          ctx.restore();
+
+          // Exact year pill resting cleanly over the bottom axis
+          const yrText = formatYear(hoverYear);
+          ctx.font = '700 11px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+          const pillPadX = 8;
+          const pillW = ctx.measureText(yrText).width + pillPadX * 2;
+          const pillH = 21;
+          const pillX = Math.max(6, Math.min(width - pillW - 6, hx - pillW / 2));
+          const pillY = ticksBaseY + 34;
+
+          ctx.fillStyle = '#9e2a2b';
+          ctx.beginPath();
+          ctx.roundRect(pillX, pillY, pillW, pillH, 4);
+          ctx.fill();
+
+          ctx.fillStyle = '#ffffff';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(yrText, pillX + pillW / 2, pillY + pillH / 2);
+        }
+      }
+
+      /* ========================================================================
+         8. Sync Readouts, Slider & Milestone Panel
+         ======================================================================== */
+      function syncControlsAndDraw() {
+        const width = Math.max(1, canvasShell.clientWidth);
+        const visibleYears = state.viewEnd - state.viewStart;
+        const yearsPer100Px = (visibleYears / width) * 100;
+        const zoom = getCurrentZoom();
+
+        scaleReadout.innerHTML = `100 px = <strong>${formatDuration(yearsPer100Px)}</strong>`;
+        rangeReadout.textContent = `${formatYear(state.viewStart)} — ${formatYear(state.viewEnd)}`;
+        zoomSlider.value = zoomToSlider(zoom);
+        zoomLevelLabel.textContent = zoom >= 10 ? Math.round(zoom) + '×' : zoom.toFixed(1) + '×';
+
+        drawTimeline();
+      }
+
+      function updateMilestonePanel(m) {
+        if (!m) return;
+        const gEra = GLOBAL_ERAS.find((e) => m.year >= e.start && m.year <= e.end);
+        const iEra = INDIAN_ERAS.find((e) => m.year >= e.start && m.year <= e.end);
+        const eraTags = [
+          gEra ? `Global: ${gEra.name}` : null,
+          iEra ? `Indian: ${iEra.shortName || iEra.name}` : null
+        ].filter(Boolean).join(' · ');
+        msDate.textContent = eraTags ? `${m.dateLabel}  |  ${eraTags}` : m.dateLabel;
+        msTitle.textContent = m.title;
+        msDesc.textContent = m.desc;
+        btnFocusMilestone.style.display = 'inline-block';
+      }
+
+      /* ========================================================================
+         9. Zoom, Pan & Touch Interactions
+         ======================================================================== */
+      function zoomAtRatio(factor, anchorRatio = 0.5) {
+        const currentSpan = state.viewEnd - state.viewStart;
+        const newSpan = currentSpan / factor;
+        const anchorYear = state.viewStart + currentSpan * anchorRatio;
+        const newStart = anchorYear - newSpan * anchorRatio;
+        const newEnd = newStart + newSpan;
+        const [s, e] = clampView(newStart, newEnd);
+        state.viewStart = s;
+        state.viewEnd = e;
+        syncControlsAndDraw();
+      }
+
+      // Mouse Wheel Zoom
+      canvasShell.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        const rect = canvasShell.getBoundingClientRect();
+        const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+        const factor = e.deltaY < 0 ? 1.25 : 0.8;
+        zoomAtRatio(factor, ratio);
+      }, { passive: false });
+
+      // Mouse Drag Pan & Pin Click/Hover
+      canvasShell.addEventListener('mousedown', (e) => {
+        if (state.animFrameId) cancelAnimationFrame(state.animFrameId);
+        state.isDragging = true;
+        state.dragStartX = e.clientX;
+        state.dragStartViewStart = state.viewStart;
+        state.dragStartViewEnd = state.viewEnd;
+      });
+
+      window.addEventListener('mousemove', (e) => {
+        const rect = canvasShell.getBoundingClientRect();
+        const localX = e.clientX - rect.left;
+        const localY = e.clientY - rect.top;
+
+        if (state.isDragging) {
+          const dx = e.clientX - state.dragStartX;
+          const span = state.dragStartViewEnd - state.dragStartViewStart;
+          const shift = -(dx / Math.max(1, rect.width)) * span;
+          const [s, en] = clampView(state.dragStartViewStart + shift, state.dragStartViewEnd + shift);
+          state.viewStart = s;
+          state.viewEnd = en;
+          syncControlsAndDraw();
+          return;
+        }
+
+        // Hover hit-test for pins & live crosshair year tracker
+        if (localX >= 0 && localX <= rect.width && localY >= 0 && localY <= rect.height) {
+          state.hoverX = localX;
+          const hit = findPinAt(localX, localY);
+          const prev = state.hoveredMilestone;
+          state.hoveredMilestone = hit ? hit.milestone : null;
+          canvasShell.style.cursor = hit ? 'pointer' : 'grab';
+          if (prev !== state.hoveredMilestone && state.hoveredMilestone) {
+            updateMilestonePanel(state.hoveredMilestone);
+          }
+          drawTimeline();
+        }
+      });
+
+      canvasShell.addEventListener('mouseleave', () => {
+        if (state.hoverX !== null || state.hoveredMilestone !== null) {
+          state.hoverX = null;
+          state.hoveredMilestone = null;
+          drawTimeline();
+        }
+      });
+
+      window.addEventListener('mouseup', (e) => {
+        if (!state.isDragging) return;
+        const moved = Math.abs(e.clientX - state.dragStartX);
+        state.isDragging = false;
+        if (moved < 5) {
+          const rect = canvasShell.getBoundingClientRect();
+          const hit = findPinAt(e.clientX - rect.left, e.clientY - rect.top);
+          if (hit) {
+            state.selectedMilestone = hit.milestone;
+            updateMilestonePanel(hit.milestone);
+            drawTimeline();
+          }
+        }
+      });
+
+      // Touch Pan & Pinch-to-Zoom
+      let touchState = { active: false, startX: 0, startDist: 0, startViewStart: 0, startViewEnd: 0 };
+
+      canvasShell.addEventListener('touchstart', (e) => {
+        if (state.animFrameId) cancelAnimationFrame(state.animFrameId);
+        if (e.touches.length === 1) {
+          touchState.active = true;
+          touchState.startX = e.touches[0].clientX;
+          touchState.startDist = 0;
+          touchState.startViewStart = state.viewStart;
+          touchState.startViewEnd = state.viewEnd;
+        } else if (e.touches.length === 2) {
+          touchState.active = true;
+          touchState.startDist = Math.hypot(
+            e.touches[0].clientX - e.touches[1].clientX,
+            e.touches[0].clientY - e.touches[1].clientY
+          );
+          touchState.startViewStart = state.viewStart;
+          touchState.startViewEnd = state.viewEnd;
+        }
+      }, { passive: true });
+
+      canvasShell.addEventListener('touchmove', (e) => {
+        if (!touchState.active) return;
+        const rect = canvasShell.getBoundingClientRect();
+        if (e.touches.length === 1 && touchState.startDist === 0) {
+          const dx = e.touches[0].clientX - touchState.startX;
+          const span = touchState.startViewEnd - touchState.startViewStart;
+          const shift = -(dx / Math.max(1, rect.width)) * span;
+          const [s, en] = clampView(touchState.startViewStart + shift, touchState.startViewEnd + shift);
+          state.viewStart = s;
+          state.viewEnd = en;
+          syncControlsAndDraw();
+        } else if (e.touches.length === 2 && touchState.startDist > 0) {
+          const dist = Math.hypot(
+            e.touches[0].clientX - e.touches[1].clientX,
+            e.touches[0].clientY - e.touches[1].clientY
+          );
+          const factor = dist / touchState.startDist;
+          const span = touchState.startViewEnd - touchState.startViewStart;
+          const center = (touchState.startViewStart + touchState.startViewEnd) / 2;
+          const newSpan = span / factor;
+          const [s, en] = clampView(center - newSpan / 2, center + newSpan / 2);
+          state.viewStart = s;
+          state.viewEnd = en;
+          syncControlsAndDraw();
+        }
+      }, { passive: true });
+
+      canvasShell.addEventListener('touchend', (e) => {
+        if (e.touches.length === 0 && touchState.active && touchState.startDist === 0) {
+          const touch = e.changedTouches[0];
+          if (Math.abs(touch.clientX - touchState.startX) < 8) {
+            const rect = canvasShell.getBoundingClientRect();
+            const hit = findPinAt(touch.clientX - rect.left, touch.clientY - rect.top);
+            if (hit) {
+              state.selectedMilestone = hit.milestone;
+              updateMilestonePanel(hit.milestone);
+              drawTimeline();
+            }
+          }
+          touchState.active = false;
+        }
+      });
+
+      function findPinAt(x, y) {
+        for (let i = state.pinHitboxes.length - 1; i >= 0; i--) {
+          const h = state.pinHitboxes[i];
+          if (Math.hypot(x - h.x, y - h.y) <= h.r) return h;
+        }
+        return null;
+      }
+
+      /* ========================================================================
+         10. Toolbar & Quick-Jump Button Wiring
+         ======================================================================== */
+      zoomSlider.addEventListener('input', () => {
+        const targetZoom = sliderToZoom(Number(zoomSlider.value));
+        const fullSpan = state.preset.end - state.preset.start;
+        const newSpan = fullSpan / targetZoom;
+        const center = (state.viewStart + state.viewEnd) / 2;
+        const [s, e] = clampView(center - newSpan / 2, center + newSpan / 2);
+        state.viewStart = s;
+        state.viewEnd = e;
+        syncControlsAndDraw();
+      });
+
+      btnZoomIn.addEventListener('click', () => zoomAtRatio(1.6, 0.5));
+      btnZoomOut.addEventListener('click', () => zoomAtRatio(0.625, 0.5));
+      btnReset.addEventListener('click', () => animateViewTo(state.preset.start, state.preset.end));
+
+      toggleDistorted.addEventListener('change', () => {
+        distortedWrapper.classList.toggle('hidden', !toggleDistorted.checked);
+      });
+
+      btnPrint.addEventListener('click', () => {
+        window.print();
+      });
+
+      btnFocusMilestone.addEventListener('click', () => {
+        if (!state.selectedMilestone) return;
+        const yr = state.selectedMilestone.year;
+        const halfWindow = Math.max(150, (state.preset.end - state.preset.start) * 0.03);
+        animateViewTo(yr - halfWindow, yr + halfWindow);
+      });
+
+      document.querySelectorAll('[data-jump]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.getAttribute('data-jump');
+          if (target === 'sapiens') {
+            if (state.preset.start > -300000) {
+              state.preset = PRESETS[0];
+              renderPresets();
+              renderOverview();
+            }
+            state.selectedMilestone = MILESTONES[0];
+            updateMilestonePanel(MILESTONES[0]);
+            animateViewTo(-300000, -240000);
+          } else if (target === 'mehrgarh') {
+            if (state.preset.start > -8000) {
+              state.preset = PRESETS[2];
+              renderPresets();
+              renderOverview();
+            }
+            state.selectedMilestone = MILESTONES[2];
+            updateMilestonePanel(MILESTONES[2]);
+            animateViewTo(-8000, -5500);
+          } else if (target === 'indus') {
+            state.selectedMilestone = MILESTONES[4];
+            updateMilestonePanel(MILESTONES[4]);
+            animateViewTo(-3400, -1300);
+          } else if (target === 'classical') {
+            state.selectedMilestone = MILESTONES[7];
+            updateMilestonePanel(MILESTONES[7]);
+            animateViewTo(-700, 750);
+          } else if (target === 'medieval') {
+            state.selectedMilestone = MILESTONES[10];
+            updateMilestonePanel(MILESTONES[10]);
+            animateViewTo(700, 1750);
+          } else if (target === 'modern') {
+            state.selectedMilestone = MILESTONES[11];
+            updateMilestonePanel(MILESTONES[11]);
+            animateViewTo(1750, CURRENT_YEAR);
+          }
+        });
+      });
+
+      /* ========================================================================
+         11. Initialization
+         ======================================================================== */
+      window.addEventListener('resize', resizeCanvas);
+      window.addEventListener('beforeprint', resizeCanvas);
+      window.addEventListener('afterprint', resizeCanvas);
+      window.addEventListener('load', () => {
+        renderPresets();
+        renderOverview();
+        updateMilestonePanel(state.selectedMilestone);
+        resizeCanvas();
+        syncControlsAndDraw();
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UNESCO World Heritage Sites — 100-Century Photo Grid</title>
+  <!-- Load Tailwind CSS & Editorial Typography -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['Playfair Display', 'Georgia', 'serif']
+          },
+          colors: {
+            parchment: '#faf8f5',
+            ink: '#1f1d1a',
+            unesco: '#006bb6',
+            crimson: '#9e2a2b',
+            sand: '#e5dfd3'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Smooth image reveal and subtle shimmer while Wikimedia thumbnails load */
+    @keyframes shimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+    .img-skeleton {
+      background: linear-gradient(90deg, #efeae0 25%, #f7f4ee 50%, #efeae0 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.6s infinite linear;
+    }
+
+    /* Print-friendly rules preserving exact colors and card integrity */
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+      }
+      .grid-tile {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body class="bg-parchment text-ink font-sans antialiased min-h-screen">
+  <div class="w-full max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-9">
+
+    <!-- ======================================================================
+         Header & Live Summary Counters
+         ====================================================================== -->
+    <header class="text-center pb-6 mb-6 border-b border-sand">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-unesco/10 text-unesco text-xs font-bold uppercase tracking-widest mb-2">
+        <span>Wikimedia Commons &amp; Public Domain Gallery</span>
+        <span>·</span>
+        <span>Uniform 100-Year Grid</span>
+      </div>
+      <h1 class="font-serif text-3xl sm:text-4xl font-bold text-ink tracking-tight mb-2">
+        10,000 Years of UNESCO Sites — Photo Grid
+      </h1>
+      <p class="text-sm sm:text-base text-stone-600 max-w-2xl mx-auto mb-5">
+        Every tile in this grid represents exactly <strong>100 years</strong> (8,000 BCE to 2,000 CE). Populated centuries display public-domain / Wikimedia photographs of officially inscribed UNESCO Cultural World Heritage Sites; quiet centuries stay visibly empty to preserve true historical scale.
+      </p>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-3xl mx-auto">
+        <div class="bg-white border border-sand rounded-xl p-3 shadow-sm">
+          <div class="text-xs text-stone-500 font-medium">Uniform Grid Tiles</div>
+          <div class="text-xl font-bold text-ink" id="statTotalSlots">100</div>
+          <div class="text-[11px] text-stone-400">100 yrs per tile</div>
+        </div>
+        <div class="bg-white border border-sand rounded-xl p-3 shadow-sm">
+          <div class="text-xs text-stone-500 font-medium">Illustrated Centuries</div>
+          <div class="text-xl font-bold text-unesco" id="statFilled">—</div>
+          <div class="text-[11px] text-stone-400">with UNESCO sites</div>
+        </div>
+        <div class="bg-white border border-sand rounded-xl p-3 shadow-sm">
+          <div class="text-xs text-stone-500 font-medium">Empty Centuries</div>
+          <div class="text-xl font-bold text-stone-600" id="statEmpty">—</div>
+          <div class="text-[11px] text-stone-400">unattested slots</div>
+        </div>
+        <div class="bg-white border border-sand rounded-xl p-3 shadow-sm">
+          <div class="text-xs text-stone-500 font-medium">Featured Sites</div>
+          <div class="text-xl font-bold text-ink" id="statSites">—</div>
+          <div class="text-[11px] text-stone-400" id="statIndiaSites">India &amp; Global</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ======================================================================
+         100-Cell Uniform Visual Density Strip
+         ====================================================================== -->
+    <section class="bg-white border border-sand rounded-2xl p-4 sm:p-5 shadow-sm mb-6" aria-labelledby="densityHeading">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <div>
+          <h2 id="densityHeading" class="font-serif text-lg font-bold text-ink">
+            100-Century Map (1 Cell = 100 Years)
+          </h2>
+          <p class="text-xs text-stone-500">
+            Click any cell to jump directly to that century tile in the photo grid below.
+          </p>
+        </div>
+        <div class="flex items-center gap-3 text-[11px] font-medium text-stone-600">
+          <span class="inline-flex items-center gap-1.5">
+            <span class="w-3 h-3 rounded-sm bg-unesco inline-block"></span> 2+ Sites
+          </span>
+          <span class="inline-flex items-center gap-1.5">
+            <span class="w-3 h-3 rounded-sm bg-sky-500/75 inline-block"></span> 1 Site
+          </span>
+          <span class="inline-flex items-center gap-1.5">
+            <span class="w-3 h-3 rounded-sm bg-stone-200 border border-stone-300 inline-block"></span> Empty
+          </span>
+        </div>
+      </div>
+
+      <div id="densityStrip" class="grid grid-cols-[repeat(50,minmax(0,1fr))] sm:grid-cols-[repeat(100,minmax(0,1fr))] gap-[2px] w-full">
+        <!-- Populated by JS -->
+      </div>
+      <div class="flex justify-between text-[11px] font-semibold text-stone-500 mt-1.5 tabular-nums">
+        <span id="stripLeftLabel">2,000 CE</span>
+        <span>Midpoint (3,000 BCE)</span>
+        <span id="stripRightLabel">8,000 BCE</span>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         Controls Toolbar: Filters, Layout Density, Search, Sort & Print
+         ====================================================================== -->
+    <section class="no-print bg-white border border-sand rounded-2xl p-4 shadow-sm mb-6 space-y-3">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <!-- Filter Pills -->
+        <div class="flex flex-wrap items-center gap-2" id="filterBar" role="group" aria-label="Filter centuries">
+          <button type="button" data-filter="all" class="filter-btn px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold border transition cursor-pointer bg-ink text-parchment border-ink">
+            All 100 Centuries
+          </button>
+          <button type="button" data-filter="filled" class="filter-btn px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold border transition cursor-pointer bg-white text-stone-700 border-stone-300 hover:border-ink">
+            With Photos Only
+          </button>
+          <button type="button" data-filter="india" class="filter-btn px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold border transition cursor-pointer bg-white text-stone-700 border-stone-300 hover:border-ink">
+            India UNESCO Sites
+          </button>
+          <button type="button" data-filter="empty" class="filter-btn px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold border transition cursor-pointer bg-white text-stone-700 border-stone-300 hover:border-ink">
+            Empty Centuries
+          </button>
+        </div>
+
+        <!-- Search & Sort -->
+        <div class="flex flex-wrap items-center gap-2">
+          <input
+            type="search"
+            id="searchInput"
+            placeholder="Search site, country, or year..."
+            class="w-full sm:w-56 px-3.5 py-2 text-sm bg-parchment border border-stone-300 rounded-xl focus:outline-none focus:border-unesco"
+          />
+          <button
+            type="button"
+            id="btnSort"
+            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-stone-100 hover:bg-stone-200 text-ink border border-stone-300 transition cursor-pointer"
+          >
+            Newest → Oldest
+          </button>
+        </div>
+      </div>
+
+      <!-- Second Row: Grid Layout Mode & Print Actions -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-2.5 border-t border-sand/70">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs font-semibold text-stone-500">Layout:</span>
+          <button type="button" data-layout="rows" class="layout-btn px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer bg-unesco text-white border-unesco">
+            1 Century / Row
+          </button>
+          <button type="button" data-layout="gallery" class="layout-btn px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer bg-white text-stone-700 border-stone-300 hover:border-ink">
+            Gallery Cards
+          </button>
+          <button type="button" data-layout="poster" class="layout-btn px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer bg-white text-stone-700 border-stone-300 hover:border-ink">
+            Compact 10×10 Poster
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <span id="loadStatus" class="text-xs text-stone-500"></span>
+          <button
+            type="button"
+            id="btnFetchAllUnesco"
+            class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-amber-600 hover:bg-amber-700 text-white transition cursor-pointer shadow-xs"
+            title="Fetch all ~1,200+ official UNESCO World Heritage Sites live from Wikidata"
+          >
+            Load All 1,200+ UNESCO Sites (Live)
+          </button>
+          <button
+            type="button"
+            id="btnLoadAll"
+            class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-stone-100 hover:bg-stone-200 text-ink border border-stone-300 transition cursor-pointer"
+            title="Fetch all remaining Wikimedia photos before printing"
+          >
+            Preload Photos
+          </button>
+          <button
+            type="button"
+            id="btnPrint"
+            class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-unesco hover:bg-sky-800 text-white transition cursor-pointer"
+          >
+            Print Grid
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         100-Century Photo Grid
+         ====================================================================== -->
+    <main id="centuryGrid" class="space-y-3" aria-live="polite">
+      <!-- Populated by JS -->
+    </main>
+
+    <!-- Empty Search State -->
+    <div id="noResults" class="hidden text-center py-12 bg-white border border-sand rounded-2xl">
+      <p class="font-serif text-lg font-bold text-ink mb-1">No matching UNESCO sites or centuries</p>
+      <p class="text-sm text-stone-500">Try clearing your search or switching back to "All 100 Centuries".</p>
+    </div>
+
+    <!-- ======================================================================
+         Bonus Section: Pre-8,000 BCE UNESCO Sites Photo Grid
+         ====================================================================== -->
+    <section class="mt-10 bg-white border border-sand rounded-2xl p-5 shadow-sm" aria-labelledby="deepPreHeading">
+      <div class="flex flex-wrap items-baseline justify-between gap-2 mb-3 pb-2 border-b border-sand">
+        <h2 id="deepPreHeading" class="font-serif text-xl font-bold text-ink">
+          Beyond the 100 Centuries: Pre-8,000 BCE UNESCO Sites
+        </h2>
+        <span class="text-xs font-semibold text-stone-500">Paleolithic &amp; Pre-Pottery Neolithic</span>
+      </div>
+      <p class="text-xs sm:text-sm text-stone-600 mb-4">
+        These officially inscribed UNESCO Cultural World Heritage Sites predate our 10,000-year window—preserving hunter-gatherer monuments and cave art tens of thousands of years old:
+      </p>
+      <div id="deepPreGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         Natural & Undated UNESCO Sites (Populated when Full List is Loaded)
+         ====================================================================== -->
+    <section id="undatedSection" class="hidden mt-8 bg-white border border-sand rounded-2xl p-5 shadow-sm" aria-labelledby="undatedHeading">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3 pb-2 border-b border-sand">
+        <div>
+          <h2 id="undatedHeading" class="font-serif text-xl font-bold text-ink">
+            Natural &amp; Undated UNESCO World Heritage Sites
+          </h2>
+          <p class="text-xs text-stone-500" id="undatedSubtitle">
+            Natural sites (parks, reefs, mountains) and cultural sites without a single construction year on Wikidata.
+          </p>
+        </div>
+        <button
+          type="button"
+          id="btnToggleUndated"
+          class="no-print px-3 py-1.5 rounded-lg text-xs font-semibold bg-stone-100 hover:bg-stone-200 text-ink border border-stone-300 transition cursor-pointer"
+        >
+          Show Sites
+        </button>
+      </div>
+      <div id="undatedGrid" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mt-4">
+        <!-- Populated by JS -->
+      </div>
+      <div id="undatedMoreWrap" class="no-print hidden text-center mt-4">
+        <button
+          type="button"
+          id="btnLoadMoreUndated"
+          class="px-4 py-2 rounded-xl text-xs font-semibold bg-stone-100 hover:bg-stone-200 text-ink border border-stone-300 transition cursor-pointer"
+        >
+          Show More Sites
+        </button>
+      </div>
+    </section>
+
+    <footer class="text-center text-xs text-stone-500 mt-8 pt-4 border-t border-sand">
+      Photographs are loaded live from Wikimedia Commons via the public Wikipedia REST API &amp; Wikidata SPARQL (CC / Public Domain). Click any illustrated tile to view all sites from that century.
+    </footer>
+  </div>
+
+  <!-- ========================================================================
+       Lightbox Detail Modal (Shows all sites in a clicked century)
+       ======================================================================== -->
+  <div
+    id="detailModal"
+    class="no-print fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-xs p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+  >
+    <div class="bg-parchment border border-sand rounded-2xl shadow-2xl w-full max-w-3xl max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="flex items-center justify-between gap-3 px-5 py-4 bg-white border-b border-sand">
+        <div>
+          <div class="text-xs font-bold uppercase tracking-wider text-unesco" id="modalEyebrow">Century Details</div>
+          <h3 class="font-serif text-xl font-bold text-ink" id="modalTitle">—</h3>
+        </div>
+        <button
+          type="button"
+          id="btnCloseModal"
+          class="w-9 h-9 rounded-full bg-stone-100 hover:bg-stone-200 text-ink font-bold text-lg flex items-center justify-center cursor-pointer transition"
+          aria-label="Close modal"
+        >
+          ×
+        </button>
+      </div>
+      <div id="modalBody" class="p-5 overflow-y-auto space-y-4">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ======================================================================
+         1. Officially Inscribed UNESCO Cultural World Heritage Sites
+            Each entry includes an exact English Wikipedia slug (`wiki`) so its
+            Wikimedia Commons public-domain / CC photograph is fetched cleanly.
+         ====================================================================== */
+      const UNESCO_BY_CENTURY = {
+        // --- Common Era (20 centuries) ---
+        1900: [
+          { name: 'Sydney Opera House', country: 'Australia', built: '1973 CE', inscribed: 2007, region: 'Global', wiki: 'Sydney_Opera_House', note: 'Iconic 20th-century sail-vaulted performing arts centre.' },
+          { name: 'Capitol Complex, Chandigarh', country: 'Chandigarh, India', built: '1950s–1960s CE', inscribed: 2016, region: 'India', wiki: 'Chandigarh_Capitol_Complex', note: 'Modernist civic architecture designed by Le Corbusier.' },
+          { name: 'Santiniketan', country: 'West Bengal, India', built: '1901–1921 CE', inscribed: 2023, region: 'India', wiki: 'Santiniketan', note: 'Open-air university town founded by Rabindranath Tagore.' },
+          { name: 'Brasília', country: 'Brazil', built: '1956–1960 CE', inscribed: 1987, region: 'Global', wiki: 'Brasília', note: 'Airplane-shaped modernist capital designed by Costa and Niemeyer.' }
+        ],
+        1800: [
+          { name: 'Chhatrapati Shivaji Terminus (CSMT)', country: 'Mumbai, India', built: '1888 CE', inscribed: 2004, region: 'India', wiki: 'Chhatrapati_Shivaji_Terminus', note: 'Victorian Gothic Revival railway terminus fused with traditional Indian motifs.' },
+          { name: 'Statue of Liberty', country: 'United States', built: '1886 CE', inscribed: 1984, region: 'Global', wiki: 'Statue_of_Liberty', note: 'Colossal copper neoclassical sculpture designed by Bartholdi and Eiffel.' },
+          { name: 'Darjeeling Himalayan Railway', country: 'West Bengal, India', built: '1881 CE', inscribed: 1999, region: 'India', wiki: 'Darjeeling_Himalayan_Railway', note: 'Pioneering narrow-gauge Himalayan hill passenger railway.' },
+          { name: 'Victorian Gothic & Art Deco Mumbai', country: 'Mumbai, India', built: '1860s–1940s CE', inscribed: 2018, region: 'India', wiki: 'Victorian_Gothic_and_Art_Deco_Ensembles_of_Mumbai', note: '19th-century Victorian public buildings facing the Oval Maidan.' }
+        ],
+        1700: [
+          { name: 'The Jantar Mantar, Jaipur', country: 'Rajasthan, India', built: '1734 CE', inscribed: 2010, region: 'India', wiki: 'Jantar_Mantar,_Jaipur', note: 'Monumental masonry astronomical observatory built by Sawai Jai Singh II.' },
+          { name: 'Jaipur City, Rajasthan', country: 'Rajasthan, India', built: '1727 CE', inscribed: 2019, region: 'India', wiki: 'Hawa_Mahal', note: 'Grid-planned walled "Pink City" integrating Vedic town-planning principles.' },
+          { name: 'Independence Hall', country: 'Philadelphia, USA', built: '1753 CE', inscribed: 1979, region: 'Global', wiki: 'Independence_Hall', note: 'Georgian brick hall where the US Declaration of Independence was signed.' }
+        ],
+        1600: [
+          { name: 'Taj Mahal', country: 'Agra, India', built: '1632–1653 CE', inscribed: 1983, region: 'India', wiki: 'Taj_Mahal', note: 'White Makrana marble mausoleum commissioned by Mughal Emperor Shah Jahan.' },
+          { name: 'Red Fort Complex', country: 'Delhi, India', built: '1648 CE', inscribed: 2007, region: 'India', wiki: 'Red_Fort', note: 'Palace fort of Shahjahanabad representing the zenith of Mughal architecture.' },
+          { name: 'Maratha Military Landscapes of India', country: 'Maharashtra & Tamil Nadu, India', built: '17th–19th c. CE', inscribed: 2025, region: 'India', wiki: 'Raigad_Fort', note: 'Network of 12 hill and coastal forts developed under Chhatrapati Shivaji.' },
+          { name: 'Palace and Park of Versailles', country: 'France', built: '1661–1682 CE', inscribed: 1979, region: 'Global', wiki: 'Palace_of_Versailles', note: 'Grand Baroque royal residence and formal gardens of Louis XIV.' }
+        ],
+        1500: [
+          { name: 'Humayun’s Tomb, Delhi', country: 'Delhi, India', built: '1570 CE', inscribed: 1993, region: 'India', wiki: "Humayun's_Tomb", note: 'First garden-tomb on the Indian subcontinent, pioneering the charbagh layout.' },
+          { name: 'Fatehpur Sikri', country: 'Uttar Pradesh, India', built: '1571 CE', inscribed: 1986, region: 'India', wiki: 'Fatehpur_Sikri', note: 'Unified red-sandstone ceremonial capital built by Emperor Akbar.' },
+          { name: 'Agra Fort', country: 'Uttar Pradesh, India', built: '1565–1573 CE', inscribed: 1983, region: 'India', wiki: 'Agra_Fort', note: 'Massive red-sandstone walled imperial fortress of the Mughal Empire.' },
+          { name: 'Churches and Convents of Goa', country: 'Goa, India', built: '16th–17th c. CE', inscribed: 1986, region: 'India', wiki: 'Basilica_of_Bom_Jesus', note: 'Manueline, Mannerist, and Baroque churches including the Basilica of Bom Jesus.' }
+        ],
+        1400: [
+          { name: 'Historic Sanctuary of Machu Picchu', country: 'Peru', built: '~1450 CE', inscribed: 1983, region: 'Global', wiki: 'Machu_Picchu', note: 'High-Andean Inca dry-stone royal estate and astronomical sanctuary.' },
+          { name: 'The Forbidden City', country: 'Beijing, China', built: '1420 CE', inscribed: 1987, region: 'Global', wiki: 'Forbidden_City', note: 'World’s largest surviving imperial wooden palace complex.' },
+          { name: 'Historic City of Ahmadabad', country: 'Gujarat, India', built: '1411 CE', inscribed: 2017, region: 'India', wiki: 'Sidi_Saiyyed_Mosque', note: 'Walled Sultanate capital famed for Indo-Islamic architecture and pols.' },
+          { name: 'Champaner-Pavagadh Park', country: 'Gujarat, India', built: '15th c. CE', inscribed: 2004, region: 'India', wiki: 'Champaner-Pavagadh_Archaeological_Park', note: 'Unchanged pre-Mughal Islamic city with fortifications, mosques, and temples.' }
+        ],
+        1300: [
+          { name: 'Group of Monuments at Hampi', country: 'Karnataka, India', built: '14th–16th c. CE', inscribed: 1986, region: 'India', wiki: 'Hampi', note: 'Dravidian temples, bazaars, and royal enclosures of the Vijayanagara capital.' },
+          { name: 'Alhambra, Granada', country: 'Spain', built: '14th c. CE', inscribed: 1984, region: 'Global', wiki: 'Alhambra', note: 'Nasrid Moorish palace complex celebrated for intricate stucco and water gardens.' },
+          { name: 'Moidams of the Ahom Dynasty', country: 'Assam, India', built: '13th–19th c. CE', inscribed: 2024, region: 'India', wiki: 'Charaideo', note: 'Vaulted earthen royal burial mounds of the Tai-Ahom kings at Charaideo.' }
+        ],
+        1200: [
+          { name: 'Sun Temple, Konârak', country: 'Odisha, India', built: '~1250 CE', inscribed: 1984, region: 'India', wiki: 'Konark_Sun_Temple', note: 'Monumental Kalinga temple sculpted as a 24-wheeled chariot of the Sun God.' },
+          { name: 'Kakatiya Ramappa Temple', country: 'Telangana, India', built: '1213 CE', inscribed: 2021, region: 'India', wiki: 'Ramappa_Temple', note: 'Sandbox-foundation temple crowned with lightweight floating porous bricks.' },
+          { name: 'Qutb Minar, Delhi', country: 'Delhi, India', built: '~1220 CE', inscribed: 1993, region: 'India', wiki: 'Qutb_Minar', note: '72.5-metre fluted red-sandstone victory tower and Quwwat-ul-Islam Mosque.' },
+          { name: 'Chartres Cathedral', country: 'France', built: '1194–1220 CE', inscribed: 1979, region: 'Global', wiki: 'Chartres_Cathedral', note: 'High Gothic cathedral preserving most of its original 13th-century stained glass.' }
+        ],
+        1100: [
+          { name: 'Angkor (Angkor Wat)', country: 'Cambodia', built: '~1113–1150 CE', inscribed: 1992, region: 'Global', wiki: 'Angkor_Wat', note: 'Khmer temple-mountain and the largest religious monument in the world.' },
+          { name: 'Sacred Ensembles of the Hoysalas', country: 'Karnataka, India', built: '1117–1268 CE', inscribed: 2023, region: 'India', wiki: 'Chennakeshava_Temple,_Belur', note: 'Hyper-detailed soapstone star-plan temples at Belur, Halebidu, and Somanathapura.' },
+          { name: 'Piazza del Duomo, Pisa', country: 'Italy', built: 'Begun 1173 CE', inscribed: 1987, region: 'Global', wiki: 'Leaning_Tower_of_Pisa', note: 'Romanesque marble cathedral square featuring the iconic tilted campanile.' }
+        ],
+        1000: [
+          { name: 'Great Living Chola Temples', country: 'Tamil Nadu, India', built: '1010 CE', inscribed: 1987, region: 'India', wiki: 'Brihadisvara_Temple', note: 'Chola granite temples anchored by the 66-metre Brihadisvara vimana at Thanjavur.' },
+          { name: 'Rani-ki-Vav (Queen’s Stepwell)', country: 'Patan, Gujarat, India', built: '~1063 CE', inscribed: 2014, region: 'India', wiki: 'Rani_ki_vav', note: 'Seven-storey subterranean stepwell sculpted as an inverted temple.' },
+          { name: 'Tower of London', country: 'United Kingdom', built: '1078 CE', inscribed: 1988, region: 'Global', wiki: 'Tower_of_London', note: 'Norman stone keep built by William the Conqueror along the Thames.' }
+        ],
+        900: [
+          { name: 'Khajuraho Group of Monuments', country: 'Madhya Pradesh, India', built: '~950–1050 CE', inscribed: 1986, region: 'India', wiki: 'Khajuraho_Group_of_Monuments', note: 'Chandela Hindu and Jain Nagara-style temples celebrated for sculptural artistry.' },
+          { name: 'Pre-Hispanic City of Chichen-Itza', country: 'Mexico', built: '~900–1000 CE', inscribed: 1988, region: 'Global', wiki: 'Chichen_Itza', note: 'Maya-Toltec city anchored by the equinox-aligned Temple of Kukulcán.' }
+        ],
+        800: [
+          { name: 'Borobudur Temple Compounds', country: 'Indonesia', built: '~825 CE', inscribed: 1991, region: 'Global', wiki: 'Borobudur', note: 'World’s largest Buddhist monument, formed of nine stacked stone terraces.' },
+          { name: 'Prambanan Temple Compounds', country: 'Indonesia', built: '~850 CE', inscribed: 1991, region: 'Global', wiki: 'Prambanan', note: 'Soaring Hindu temple complex dedicated to Shiva, Vishnu, and Brahma.' },
+          { name: 'Great Mosque of Samarra', country: 'Iraq', built: '851 CE', inscribed: 2007, region: 'Global', wiki: 'Great_Mosque_of_Samarra', note: 'Abbasid imperial mosque famed for its 52-metre spiralling Malwiya minaret.' }
+        ],
+        700: [
+          { name: 'Ellora Caves (Kailasa Temple)', country: 'Maharashtra, India', built: '~756–773 CE', inscribed: 1983, region: 'India', wiki: 'Kailasa_Temple,_Ellora', note: '34 Buddhist, Hindu, and Jain caves including the monolithic Kailasa temple.' },
+          { name: 'Group of Monuments at Pattadakal', country: 'Karnataka, India', built: '~740 CE', inscribed: 1987, region: 'India', wiki: 'Pattadakal', note: 'Chalukya ceremonial centre harmonising Nagara and Dravidian architecture.' },
+          { name: 'Hill Forts of Rajasthan', country: 'Rajasthan, India', built: '8th–18th c. CE', inscribed: 2013, region: 'India', wiki: 'Chittor_Fort', note: 'Six majestic Rajput hill fortresses adapted to the Aravalli terrain.' }
+        ],
+        600: [
+          { name: 'Monuments at Mahabalipuram', country: 'Tamil Nadu, India', built: '~650–728 CE', inscribed: 1984, region: 'India', wiki: 'Shore_Temple', note: 'Pallava monolithic rathas, open-air rock reliefs, and the Shore Temple.' },
+          { name: 'Old City of Jerusalem (Dome of the Rock)', country: 'Jerusalem', built: '691 CE', inscribed: 1981, region: 'Global', wiki: 'Dome_of_the_Rock', note: 'Octagonal Umayyad sanctuary crowned with an iconic gilded dome.' }
+        ],
+        500: [
+          { name: 'Hagia Sophia (Istanbul)', country: 'Turkey', built: '537 CE', inscribed: 1985, region: 'Global', wiki: 'Hagia_Sophia', note: 'Byzantine domed basilica that revolutionized architectural engineering.' },
+          { name: 'Elephanta Caves', country: 'Maharashtra, India', built: '~550 CE', inscribed: 1987, region: 'India', wiki: 'Elephanta_Caves', note: 'Rock-cut island cave temples housing the colossal three-headed Sadashiva.' },
+          { name: 'Mahabodhi Temple at Bodh Gaya', country: 'Bihar, India', built: '5th–6th c. CE', inscribed: 2002, region: 'India', wiki: 'Mahabodhi_Temple', note: 'Earliest surviving brick Buddhist temple marking the Buddha’s enlightenment.' }
+        ],
+        400: [
+          { name: 'Nalanda Mahavihara', country: 'Bihar, India', built: '~427 CE', inscribed: 2016, region: 'India', wiki: 'Nalanda_mahavihara', note: 'Ancient monastic university that thrived continuously for 800 years.' },
+          { name: 'Ancient City of Sigiriya', country: 'Sri Lanka', built: '~480 CE', inscribed: 1982, region: 'Global', wiki: 'Sigiriya', note: 'King Kashyapa’s sky-palace and gardens atop a sheer granite monolith.' }
+        ],
+        300: [
+          { name: 'Aksum (Obelisks / Stelae)', country: 'Ethiopia', built: '~300–400 CE', inscribed: 1980, region: 'Global', wiki: 'Obelisk_of_Axum', note: 'Towering monolithic carved granite stelae of the ancient Aksumite Empire.' },
+          { name: 'Arch of Constantine (Rome)', country: 'Italy', built: '315 CE', inscribed: 1980, region: 'Global', wiki: 'Arch_of_Constantine', note: 'Monumental triumphal arch marking Rome’s late imperial transition.' }
+        ],
+        200: [
+          { name: 'Amphitheatre of El Jem', country: 'Tunisia', built: '~238 CE', inscribed: 1979, region: 'Global', wiki: 'Amphitheatre_of_El_Jem', note: 'Largest Roman stone amphitheatre in North Africa, seating 35,000.' }
+        ],
+        100: [
+          { name: 'The Pantheon (Rome)', country: 'Italy', built: '126 CE', inscribed: 1980, region: 'Global', wiki: 'Pantheon,_Rome', note: 'Hadrianic temple featuring the world’s largest unreinforced concrete dome.' },
+          { name: 'Hadrian’s Wall', country: 'United Kingdom', built: '122 CE', inscribed: 1987, region: 'Global', wiki: "Hadrian's_Wall", note: '117-kilometre stone border fortification spanning northern England.' }
+        ],
+        0: [
+          { name: 'The Colosseum (Rome)', country: 'Italy', built: '70–80 CE', inscribed: 1980, region: 'Global', wiki: 'Colosseum', note: 'Flavian amphitheatre — the largest ancient amphitheatre ever built.' },
+          { name: 'Pre-Hispanic City of Teotihuacan', country: 'Mexico', built: '~100 CE', inscribed: 1987, region: 'Global', wiki: 'Teotihuacan', note: 'Planned Mesoamerican metropolis anchored by the Pyramid of the Sun.' },
+          { name: 'Pont du Gard', country: 'France', built: '~50 CE', inscribed: 1985, region: 'Global', wiki: 'Pont_du_Gard', note: 'Three-tiered limestone Roman aqueduct bridge.' }
+        ],
+
+        // --- Before Common Era (80 centuries) ---
+        [-100]: [
+          { name: 'Petra (Al-Khazneh)', country: 'Jordan', built: '~1st c. BCE', inscribed: 1985, region: 'Global', wiki: 'Petra', note: 'Nabataean caravan capital half-built, half-carved into rose sandstone cliffs.' }
+        ],
+        [-200]: [
+          { name: 'Ajanta Caves', country: 'Maharashtra, India', built: '~2nd c. BCE – 5th c. CE', inscribed: 1983, region: 'India', wiki: 'Ajanta_Caves', note: 'Rock-cut Buddhist chaityas and viharas renowned for their classical murals.' },
+          { name: 'The Great Wall of China', country: 'China', built: 'Begun ~220–120 BCE', inscribed: 1987, region: 'Global', wiki: 'Great_Wall_of_China', note: 'World’s longest military fortification system, linked under Qin and Han.' }
+        ],
+        [-300]: [
+          { name: 'Buddhist Monuments at Sanchi', country: 'Madhya Pradesh, India', built: '~250 BCE', inscribed: 1989, region: 'India', wiki: 'Sanchi', note: 'Oldest surviving Buddhist sanctuary in India, founded by Emperor Ashoka.' },
+          { name: 'Terracotta Army (Qin Mausoleum)', country: 'Xi’an, China', built: '~210 BCE', inscribed: 1987, region: 'Global', wiki: 'Terracotta_Army', note: 'Thousands of life-sized terracotta warriors guarding China’s first emperor.' }
+        ],
+        [-400]: [
+          { name: 'Theatre of Epidaurus', country: 'Greece', built: '~340 BCE', inscribed: 1988, region: 'Global', wiki: 'Ancient_Theatre_of_Epidaurus', note: 'Classical Greek healing sanctuary with a limestone theatre of famed acoustics.' },
+          { name: 'Taxila', country: 'Pakistan', built: '~4th c. BCE', inscribed: 1980, region: 'Global', wiki: 'Taxila', note: 'Crossroads city of Gandhara linking South Asian, Persian, and Greek learning.' }
+        ],
+        [-500]: [
+          { name: 'Acropolis, Athens (Parthenon)', country: 'Greece', built: '447–432 BCE', inscribed: 1987, region: 'Global', wiki: 'Parthenon', note: 'Marble sanctuary crowning Athens and symbol of Classical Greek architecture.' },
+          { name: 'Persepolis', country: 'Iran', built: '~465 BCE', inscribed: 1979, region: 'Global', wiki: 'Persepolis', note: 'Ceremonial capital of the Achaemenid Empire founded by Darius I.' }
+        ],
+        [-600]: [
+          { name: 'Babylon (Ishtar Gate)', country: 'Iraq', built: '~575 BCE', inscribed: 2019, region: 'Global', wiki: 'Ishtar_Gate', note: 'Capital of Nebuchadnezzar II famed for its glazed-brick Ishtar Gate.' },
+          { name: 'Ephesus', country: 'Turkey', built: '~550 BCE', inscribed: 2015, region: 'Global', wiki: 'Ephesus', note: 'Ancient Ionian port city home to the Temple of Artemis.' }
+        ],
+        [-700]: [
+          { name: 'Archaeological Site of Carthage', country: 'Tunisia', built: '~7th–6th c. BCE', inscribed: 1979, region: 'Global', wiki: 'Carthage', note: 'Phoenician maritime superpower of the western Mediterranean.' }
+        ],
+        [-900]: [
+          { name: 'Chavín de Huántar', country: 'Peru', built: '~900–850 BCE', inscribed: 1985, region: 'Global', wiki: 'Chavín_de_Huántar', note: 'High-Andean ceremonial stone temple complex with subterranean galleries.' }
+        ],
+        [-1300]: [
+          { name: 'Abu Simbel (Nubian Monuments)', country: 'Egypt', built: '~1264 BCE', inscribed: 1979, region: 'Global', wiki: 'Abu_Simbel', note: 'Colossal rock-cut temples of Ramesses II relocated above Lake Nasser.' },
+          { name: 'Mycenae and Tiryns', country: 'Greece', built: '~1250 BCE', inscribed: 1999, region: 'Global', wiki: 'Mycenae', note: 'Cyclopean Bronze Age citadels of Homeric Greece, featuring the Lion Gate.' },
+          { name: 'Tchogha Zanbil', country: 'Iran', built: '~1250 BCE', inscribed: 1979, region: 'Global', wiki: 'Chogha_Zanbil', note: 'Monumental Elamite stepped brick ziggurat.' }
+        ],
+        [-1400]: [
+          { name: 'Ancient Thebes (Luxor & Karnak)', country: 'Egypt', built: '~1400–1300 BCE', inscribed: 1979, region: 'Global', wiki: 'Luxor_Temple', note: 'Vast New Kingdom temple complexes and the Valley of the Kings.' },
+          { name: 'Yin Xu (Anyang)', country: 'China', built: '~1300 BCE', inscribed: 2006, region: 'Global', wiki: 'Yinxu', note: 'Last capital of the Shang Dynasty and source of early oracle-bone writing.' }
+        ],
+        [-1500]: [
+          { name: 'Hattusha: the Hittite Capital', country: 'Turkey', built: '~1500–1300 BCE', inscribed: 1986, region: 'Global', wiki: 'Hattusa', note: 'Fortified Anatolian capital with lion-carved gates and cuneiform archives.' }
+        ],
+        [-2100]: [
+          { name: 'Great Ziggurat of Ur (Ahwar)', country: 'Iraq', built: '~2100 BCE', inscribed: 2016, region: 'Global', wiki: 'Ziggurat_of_Ur', note: 'Sumerian city of Ur anchored by its massive stepped mud-brick ziggurat.' }
+        ],
+        [-2300]: [
+          { name: 'Dholavira: a Harappan City', country: 'Gujarat, India', built: '~2300 BCE', inscribed: 2021, region: 'India', wiki: 'Dholavira', note: 'Planned Indus Valley metropolis famed for rock-cut reservoirs and citadel.' }
+        ],
+        [-2500]: [
+          { name: 'Archaeological Ruins at Moenjodaro', country: 'Pakistan (Indus Valley)', built: '~2500 BCE', inscribed: 1980, region: 'Global', wiki: 'Mohenjo-daro', note: 'Grid-planned baked-brick Harappan city featuring the Great Bath.' },
+          { name: 'Stonehenge, Avebury', country: 'United Kingdom', built: '~2500 BCE', inscribed: 1986, region: 'Global', wiki: 'Stonehenge', note: 'Solstice-aligned prehistoric megalithic stone circle.' }
+        ],
+        [-2600]: [
+          { name: 'Great Pyramids of Giza (Memphis)', country: 'Egypt', built: '~2560 BCE', inscribed: 1979, region: 'Global', wiki: 'Great_Pyramid_of_Giza', note: 'Great Pyramids, Great Sphinx, and Old Kingdom royal necropolis.' }
+        ],
+        [-2700]: [
+          { name: 'Step Pyramid of Djoser (Saqqara)', country: 'Egypt', built: '~2670 BCE', inscribed: 1979, region: 'Global', wiki: 'Pyramid_of_Djoser', note: 'World’s oldest colossal cut-stone building, designed by architect Imhotep.' }
+        ],
+        [-2800]: [
+          { name: 'Sacred City of Caral-Supe', country: 'Peru', built: '~2700 BCE', inscribed: 2009, region: 'Global', wiki: 'Caral', note: 'Oldest known monumental pyramid city in the Americas.' }
+        ],
+        [-3100]: [
+          { name: 'Heart of Neolithic Orkney', country: 'Scotland, UK', built: '~3100 BCE', inscribed: 1999, region: 'Global', wiki: 'Skara_Brae', note: 'Preserved Neolithic stone-built village of Skara Brae and stone circles.' }
+        ],
+        [-3200]: [
+          { name: 'Brú na Bóinne (Newgrange)', country: 'Ireland', built: '~3200 BCE', inscribed: 1993, region: 'Global', wiki: 'Newgrange', note: 'Winter-solstice-aligned Neolithic passage tomb older than Giza.' },
+          { name: 'Archaeological Ruins of Liangzhu', country: 'China', built: '~3200 BCE', inscribed: 2019, region: 'Global', wiki: 'Liangzhu_archaeological_site', note: 'Early rice-farming city with monumental earthen dams and ritual jade.' }
+        ],
+        [-3600]: [
+          { name: 'Megalithic Temples of Malta', country: 'Malta', built: '~3600–3500 BCE', inscribed: 1980, region: 'Global', wiki: 'Ġgantija', note: 'Among the world’s oldest freestanding megalithic limestone temples.' }
+        ],
+        [-4000]: [
+          { name: 'Prehistoric Pile Dwellings (Alps)', country: 'Switzerland (+5 nations)', built: '~4000–500 BCE', inscribed: 2011, region: 'Global', wiki: 'Prehistoric_pile_dwellings_around_the_Alps', note: 'Waterlogged Neolithic stilt-house villages preserving organic wood.' }
+        ],
+        [-4500]: [
+          { name: 'Megaliths of Carnac', country: 'France', built: '~4500 BCE', inscribed: 2025, region: 'Global', wiki: 'Carnac_stones', note: 'Over 3,000 Neolithic standing stones aligned across coastal Brittany.' }
+        ],
+        [-5400]: [
+          { name: 'Eridu (Ahwar of Southern Iraq)', country: 'Iraq', built: '~5400 BCE', inscribed: 2016, region: 'Global', wiki: 'Eridu', note: 'Ancient Mesopotamian tell preserving one of the world’s earliest temples.' }
+        ],
+        [-7000]: [
+          { name: 'Neolithic Site of Çatalhöyük', country: 'Turkey', built: '~7000 BCE', inscribed: 2012, region: 'Global', wiki: 'Çatalhöyük', note: 'Dense rooftop-entered mud-brick proto-city adorned with wall paintings.' }
+        ],
+        [-8000]: [
+          { name: 'Ancient Jericho / Tell es-Sultan', country: 'Palestine', built: '~8000 BCE', inscribed: 2023, region: 'Global', wiki: 'Tower_of_Jericho', note: 'Neolithic settlement featuring the 8.5-metre stone Tower of Jericho.' }
+        ]
+      };
+
+      /* ======================================================================
+         2. Pre-8,000 BCE Deep Prehistory UNESCO Cultural Sites
+         ====================================================================== */
+      const DEEP_PREHISTORY_UNESCO = [
+        { name: 'Göbekli Tepe', country: 'Turkey', built: '~9,600 – 8,200 BCE', inscribed: 2018, region: 'Global', wiki: 'Göbekli_Tepe', note: 'Monolithic T-shaped limestone pillars carved by hunter-gatherers before farming.' },
+        { name: 'Rock Shelters of Bhimbetka', country: 'Madhya Pradesh, India', built: '~30,000+ BCE', inscribed: 2003, region: 'India', wiki: 'Bhimbetka_rock_shelters', note: 'Natural sandstone shelters preserving Paleolithic and Mesolithic rock art.' },
+        { name: 'Chauvet-Pont d’Arc Cave', country: 'France', built: '~34,000 – 30,000 BCE', inscribed: 2014, region: 'Global', wiki: 'Chauvet_Cave', note: 'Among the earliest and best-preserved figurative cave paintings on Earth.' },
+        { name: 'Vézère Valley (Lascaux)', country: 'France', built: '~17,000 BCE', inscribed: 1979, region: 'Global', wiki: 'Lascaux', note: 'Over 140 Paleolithic sites and 25 decorated caves, anchored by Lascaux.' },
+        { name: 'Cave of Altamira', country: 'Spain', built: '~34,000 – 13,000 BCE', inscribed: 1985, region: 'Global', wiki: 'Cave_of_Altamira', note: 'Polychrome bison paintings marking the apogee of Paleolithic art.' },
+        { name: 'Kakadu National Park Rock Art', country: 'Australia', built: '~20,000+ BCE – Present', inscribed: 1981, region: 'Global', wiki: 'Kakadu_National_Park', note: 'Mixed UNESCO site preserving one of the longest continuous rock-art traditions.' }
+      ];
+
+      /* ======================================================================
+         3. Helpers: Era Tags, Placeholder Fallback & Wikimedia Thumbnail Cache
+         ====================================================================== */
+      function getGlobalEra(startYr) {
+        const mid = startYr + 50;
+        if (mid >= 1800) return { label: 'Modern', bg: 'bg-[#b8cbe0]/80 text-slate-900' };
+        if (mid >= 1500) return { label: 'Early Modern', bg: 'bg-[#bdd5cd]/85 text-emerald-950' };
+        if (mid >= 500)  return { label: 'Medieval', bg: 'bg-[#dfb3b3]/80 text-rose-950' };
+        if (mid >= -3000) return { label: 'Ancient', bg: 'bg-[#e8b8a4]/85 text-orange-950' };
+        return { label: 'Prehistory', bg: 'bg-[#e5cfa0]/85 text-amber-950' };
+      }
+
+      function formatCenturyRange(startYr, endYr) {
+        if (startYr >= 0) {
+          return `${startYr.toLocaleString()}–${endYr.toLocaleString()} CE`;
+        }
+        return `${Math.abs(startYr).toLocaleString()}–${Math.abs(endYr).toLocaleString()} BCE`;
+      }
+
+      function getFallbackUrl(name) {
+        const shortText = encodeURIComponent(name.slice(0, 26));
+        return `https://placehold.co/600x400/e5dfd3/1f1d1a?text=${shortText}`;
+      }
+
+      // Cache for Wikipedia REST API thumbnail URLs (keyed by wiki slug)
+      const imageCache = new Map();
+      const pendingFetches = new Map();
+
+      async function fetchWikiThumbnail(wikiSlug, fallbackName) {
+        if (!wikiSlug) return getFallbackUrl(fallbackName);
+        if (imageCache.has(wikiSlug)) return imageCache.get(wikiSlug);
+        if (pendingFetches.has(wikiSlug)) return pendingFetches.get(wikiSlug);
+
+        const promise = (async () => {
+          try {
+            const url = `https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(wikiSlug)}`;
+            const res = await fetch(url, { headers: { Accept: 'application/json' } });
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            const data = await res.json();
+            const thumb = (data.thumbnail && data.thumbnail.source)
+              || (data.originalimage && data.originalimage.source)
+              || getFallbackUrl(fallbackName);
+            imageCache.set(wikiSlug, thumb);
+            return thumb;
+          } catch (err) {
+            const fallback = getFallbackUrl(fallbackName);
+            imageCache.set(wikiSlug, fallback);
+            return fallback;
+          } finally {
+            pendingFetches.delete(wikiSlug);
+          }
+        })();
+
+        pendingFetches.set(wikiSlug, promise);
+        return promise;
+      }
+
+      function hydrateImageElement(imgEl) {
+        if (!imgEl || imgEl.dataset.loaded === 'true') return;
+        imgEl.dataset.loaded = 'true';
+        const directSrc = imgEl.dataset.directSrc;
+        const wiki = imgEl.dataset.wiki;
+        const name = imgEl.dataset.name || 'UNESCO Site';
+
+        const applySrc = (src) => {
+          imgEl.src = src;
+          imgEl.onload = () => {
+            imgEl.classList.remove('opacity-0');
+            if (imgEl.parentElement) imgEl.parentElement.classList.remove('img-skeleton');
+          };
+          imgEl.onerror = () => {
+            imgEl.onerror = null;
+            // If direct Wikimedia Commons thumbnail failed, try Wikipedia summary or fallback
+            if (directSrc && wiki) {
+              fetchWikiThumbnail(wiki, name).then((altSrc) => {
+                imgEl.src = altSrc;
+                imgEl.classList.remove('opacity-0');
+                if (imgEl.parentElement) imgEl.parentElement.classList.remove('img-skeleton');
+              });
+            } else {
+              imgEl.src = getFallbackUrl(name);
+              imgEl.classList.remove('opacity-0');
+              if (imgEl.parentElement) imgEl.parentElement.classList.remove('img-skeleton');
+            }
+          };
+        };
+
+        if (directSrc) {
+          applySrc(directSrc);
+          return;
+        }
+        fetchWikiThumbnail(wiki, name).then(applySrc);
+      }
+
+      // Helper to resolve external article link (Wikipedia preferred, UNESCO WHC fallback)
+      function getSiteUrl(site) {
+        if (site.wikiUrl) return site.wikiUrl;
+        if (site.wiki) return `https://en.wikipedia.org/wiki/${encodeURIComponent(site.wiki)}`;
+        if (site.whsId) return `https://whc.unesco.org/en/list/${encodeURIComponent(site.whsId)}`;
+        return 'https://whc.unesco.org/en/list/';
+      }
+
+      function getSiteLinkLabel(site) {
+        return (site.wikiUrl || site.wiki) ? 'Wikipedia ↗' : 'UNESCO List ↗';
+      }
+
+      // Lazy-load Wikimedia photos as tiles enter the viewport
+      const imgObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            hydrateImageElement(entry.target);
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { rootMargin: '250px 0px' });
+
+      /* ======================================================================
+         4. Build Exact 100-Item Century Dataset (8,000 BCE to 2,000 CE)
+         ====================================================================== */
+      const ALL_CENTURIES = [];
+      for (let i = 0; i < 100; i++) {
+        const startYr = 1900 - i * 100;
+        const endYr = startYr + 100;
+        const sites = UNESCO_BY_CENTURY[startYr] || [];
+        ALL_CENTURIES.push({
+          slotIndex: i + 1,
+          startYr,
+          endYr,
+          rangeLabel: formatCenturyRange(startYr, endYr),
+          yearsAgoLabel: `${(i * 100).toLocaleString()}–${((i + 1) * 100).toLocaleString()} yrs ago`,
+          globalEra: getGlobalEra(startYr),
+          sites,
+          activeSiteIdx: 0 // Allows cycling through multiple sites on a single grid card
+        });
+      }
+
+      /* ======================================================================
+         5. State & DOM References
+         ====================================================================== */
+      const UNDATED_UNESCO = [];
+
+      const state = {
+        filter: 'all',    // 'all' | 'filled' | 'india' | 'empty'
+        layout: 'rows',   // 'rows' | 'gallery' | 'poster'
+        search: '',
+        newestFirst: true,
+        fullListLoaded: false,
+        expandedCenturies: new Set(),
+        undatedOpen: false,
+        undatedLimit: 36
+      };
+
+      const densityStrip = document.getElementById('densityStrip');
+      const stripLeftLabel = document.getElementById('stripLeftLabel');
+      const stripRightLabel = document.getElementById('stripRightLabel');
+      const centuryGrid = document.getElementById('centuryGrid');
+      const deepPreGrid = document.getElementById('deepPreGrid');
+      const noResults = document.getElementById('noResults');
+      const searchInput = document.getElementById('searchInput');
+      const btnSort = document.getElementById('btnSort');
+      const btnPrint = document.getElementById('btnPrint');
+      const btnLoadAll = document.getElementById('btnLoadAll');
+      const btnFetchAllUnesco = document.getElementById('btnFetchAllUnesco');
+      const loadStatus = document.getElementById('loadStatus');
+      const filterButtons = document.querySelectorAll('.filter-btn');
+      const layoutButtons = document.querySelectorAll('.layout-btn');
+
+      const undatedSection = document.getElementById('undatedSection');
+      const undatedSubtitle = document.getElementById('undatedSubtitle');
+      const undatedGrid = document.getElementById('undatedGrid');
+      const btnToggleUndated = document.getElementById('btnToggleUndated');
+      const undatedMoreWrap = document.getElementById('undatedMoreWrap');
+      const btnLoadMoreUndated = document.getElementById('btnLoadMoreUndated');
+      function renderStats() {
+        const filledCount = ALL_CENTURIES.filter((c) => c.sites.length > 0).length;
+        const centurySites = ALL_CENTURIES.reduce((sum, c) => sum + c.sites.length, 0);
+        const totalSites = centurySites + DEEP_PREHISTORY_UNESCO.length + UNDATED_UNESCO.length;
+        const indiaSites = ALL_CENTURIES.reduce(
+          (sum, c) => sum + c.sites.filter((s) => s.region === 'India').length,
+          0
+        ) + DEEP_PREHISTORY_UNESCO.filter((s) => s.region === 'India').length
+          + UNDATED_UNESCO.filter((s) => s.region === 'India').length;
+
+        document.getElementById('statTotalSlots').textContent = ALL_CENTURIES.length;
+        document.getElementById('statFilled').textContent = filledCount;
+        document.getElementById('statEmpty').textContent = ALL_CENTURIES.length - filledCount;
+        document.getElementById('statSites').textContent = totalSites.toLocaleString();
+        document.getElementById('statIndiaSites').textContent = state.fullListLoaded
+          ? `${centurySites} dated · ${UNDATED_UNESCO.length} natural/undated`
+          : `${indiaSites} India · ${totalSites - indiaSites} Global`;
+      }
+
+      function renderDensityStrip() {
+        densityStrip.innerHTML = '';
+        const ordered = state.newestFirst ? ALL_CENTURIES : [...ALL_CENTURIES].reverse();
+        stripLeftLabel.textContent = state.newestFirst ? '2,000 CE' : '8,000 BCE';
+        stripRightLabel.textContent = state.newestFirst ? '8,000 BCE' : '2,000 CE';
+
+        ordered.forEach((c) => {
+          const cell = document.createElement('button');
+          cell.type = 'button';
+          let colorClass = 'bg-stone-200 hover:bg-stone-300';
+          if (c.sites.length >= 2) {
+            colorClass = 'bg-unesco hover:bg-sky-900';
+          } else if (c.sites.length === 1) {
+            colorClass = 'bg-sky-500/75 hover:bg-sky-600';
+          }
+          cell.className = `h-7 sm:h-8 rounded-[2px] transition cursor-pointer ${colorClass}`;
+          const preview = c.sites.length > 0
+            ? c.sites.map((s) => s.name).join(', ')
+            : 'Empty century';
+          cell.title = `#${c.slotIndex} · ${c.rangeLabel}: ${preview}`;
+          cell.setAttribute('aria-label', `Jump to ${c.rangeLabel}`);
+          cell.addEventListener('click', () => {
+            if (state.filter !== 'all' || state.search) {
+              state.filter = 'all';
+              state.search = '';
+              searchInput.value = '';
+              updateFilterUI();
+              renderGrid();
+            }
+            const target = document.getElementById(`tile-${c.startYr}`);
+            if (target) {
+              target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+              target.classList.add('ring-2', 'ring-unesco', 'ring-offset-2');
+              setTimeout(() => target.classList.remove('ring-2', 'ring-unesco', 'ring-offset-2'), 1500);
+            }
+          });
+          densityStrip.appendChild(cell);
+        });
+      }
+
+      /* ======================================================================
+         7. Render the 100-Century Visual Photo Grid / Row Timeline
+         ====================================================================== */
+      function renderGrid() {
+        const query = state.search.trim().toLowerCase();
+        const ordered = state.newestFirst ? ALL_CENTURIES : [...ALL_CENTURIES].reverse();
+
+        // Update container layout classes based on active view mode
+        if (state.layout === 'rows') {
+          centuryGrid.className = 'space-y-3';
+        } else if (state.layout === 'poster') {
+          centuryGrid.className = 'grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-10 gap-2';
+        } else {
+          centuryGrid.className = 'grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4';
+        }
+
+        const filtered = ordered.filter((c) => {
+          if (state.filter === 'filled' && c.sites.length === 0) return false;
+          if (state.filter === 'empty' && c.sites.length > 0) return false;
+          if (state.filter === 'india' && !c.sites.some((s) => s.region === 'India')) return false;
+
+          if (query) {
+            const haystack = [
+              c.rangeLabel,
+              c.globalEra.label,
+              ...c.sites.map((s) => `${s.name} ${s.country} ${s.built} ${s.inscribed} ${s.note}`)
+            ].join(' ').toLowerCase();
+            return haystack.includes(query);
+          }
+          return true;
+        });
+
+        centuryGrid.innerHTML = '';
+        noResults.classList.toggle('hidden', filtered.length > 0);
+
+        const fragment = document.createDocumentFragment();
+        const isRows = state.layout === 'rows';
+        const isPoster = state.layout === 'poster';
+
+        filtered.forEach((c) => {
+          const visibleSites = state.filter === 'india'
+            ? c.sites.filter((s) => s.region === 'India')
+            : c.sites;
+
+          const isEmpty = visibleSites.length === 0;
+          const card = document.createElement('article');
+          card.id = `tile-${c.startYr}`;
+
+          // ------------------------------------------------------------------
+          // MODE A: 1 Century Per Row (All sites in that century side by side)
+          // ------------------------------------------------------------------
+          if (isRows) {
+            if (isEmpty) {
+              card.className = 'grid-tile flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 px-4 py-2.5 rounded-xl border border-dashed border-stone-300 bg-stone-50/75 transition';
+              card.innerHTML = `
+                <div class="sm:w-52 shrink-0 flex items-center justify-between sm:justify-start gap-2.5">
+                  <div class="flex items-center gap-2">
+                    <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg text-xs font-bold bg-stone-200 text-stone-500 tabular-nums">#${c.slotIndex}</span>
+                    <div>
+                      <div class="text-sm font-bold text-stone-600 tabular-nums">${c.rangeLabel}</div>
+                      <div class="text-[11px] text-stone-400 tabular-nums">${c.yearsAgoLabel}</div>
+                    </div>
+                  </div>
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold ${c.globalEra.bg}">${c.globalEra.label}</span>
+                </div>
+                <div class="flex-1 text-xs italic text-stone-400 sm:border-l sm:border-stone-200 sm:pl-4">
+                  — No UNESCO Cultural World Heritage Site anchored in this 100-year window —
+                </div>
+              `;
+              fragment.appendChild(card);
+              return;
+            }
+
+            card.className = 'grid-tile flex flex-col md:flex-row gap-4 p-4 rounded-2xl border border-sand bg-white shadow-sm transition';
+
+            // Keep very dense centuries (e.g., 1900s with 60+ sites) snappy unless expanded or searching
+            const ROW_LIMIT = 9;
+            const isExpanded = state.expandedCenturies.has(c.startYr) || Boolean(query);
+            const sitesToRender = (!isExpanded && visibleSites.length > ROW_LIMIT)
+              ? visibleSites.slice(0, ROW_LIMIT)
+              : visibleSites;
+            const hiddenCount = visibleSites.length - sitesToRender.length;
+
+            const siteCardsHtml = sitesToRender.map((site) => {
+              const regionBadge = site.region === 'India'
+                ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-900 border border-amber-200">India</span>'
+                : '<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-stone-100 text-stone-600">Global</span>';
+              const siteUrl = getSiteUrl(site);
+              const linkLabel = getSiteLinkLabel(site);
+              const badgeText = site.inscribed
+                ? `UNESCO ${site.inscribed}`
+                : (site.whsId ? `UNESCO #${site.whsId}` : 'UNESCO');
+              const directAttr = site.imageUrl ? `data-direct-src="${site.imageUrl}"` : '';
+
+              return `
+                <div class="group flex flex-col rounded-xl border border-sand bg-parchment overflow-hidden hover:border-unesco/60 transition">
+                  <div class="relative aspect-[16/10] w-full img-skeleton overflow-hidden bg-stone-200 cursor-pointer open-modal-trigger">
+                    <img
+                      alt="${site.name}"
+                      ${directAttr}
+                      data-wiki="${site.wiki || ''}"
+                      data-name="${site.name}"
+                      class="lazy-photo w-full h-full object-cover opacity-0 transition duration-300 group-hover:scale-105"
+                    />
+                    <span class="absolute top-2 right-2 px-2 py-0.5 rounded-full text-[10px] font-bold bg-white/90 text-unesco shadow-xs tabular-nums">
+                      ${badgeText}
+                    </span>
+                  </div>
+                  <div class="p-3 flex-1 flex flex-col justify-between">
+                    <div>
+                      <div class="flex flex-wrap items-center justify-between gap-1 mb-1">
+                        ${regionBadge}
+                        <span class="text-[11px] font-semibold text-crimson tabular-nums">${site.built}</span>
+                      </div>
+                      <h3 class="font-serif text-sm sm:text-base font-bold text-ink leading-snug mb-0.5">
+                        <a href="${siteUrl}" target="_blank" rel="noopener noreferrer" class="hover:text-unesco hover:underline">
+                          ${site.name}
+                        </a>
+                      </h3>
+                      <div class="text-xs font-medium text-stone-500 mb-1">${site.country}</div>
+                      ${site.note ? `<p class="text-xs text-stone-600 leading-relaxed">${site.note}</p>` : ''}
+                    </div>
+                    <div class="no-print flex items-center justify-between gap-2 mt-2.5 pt-2 border-t border-sand/80">
+                      <a
+                        href="${siteUrl}"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="inline-flex items-center gap-1 text-xs font-semibold text-unesco hover:underline"
+                      >
+                        ${linkLabel}
+                      </a>
+                      <button type="button" class="open-modal-trigger text-[11px] font-medium text-stone-500 hover:text-ink cursor-pointer">
+                        Enlarge
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              `;
+            }).join('');
+
+            const expandFooterHtml = hiddenCount > 0
+              ? `
+                <div class="no-print col-span-full pt-1">
+                  <button type="button" class="toggle-expand-row w-full py-2.5 rounded-xl text-xs font-semibold bg-unesco/10 hover:bg-unesco/20 text-unesco border border-unesco/25 transition cursor-pointer">
+                    + Show all ${visibleSites.length} UNESCO sites in ${c.rangeLabel} (${hiddenCount} more)
+                  </button>
+                </div>
+              `
+              : (isExpanded && !query && visibleSites.length > ROW_LIMIT
+                ? `
+                  <div class="no-print col-span-full pt-1">
+                    <button type="button" class="toggle-expand-row w-full py-2 rounded-xl text-xs font-semibold bg-stone-100 hover:bg-stone-200 text-stone-600 transition cursor-pointer">
+                      Collapse ${c.rangeLabel} back to ${ROW_LIMIT} sites
+                    </button>
+                  </div>
+                `
+                : '');
+
+            const gridCols = sitesToRender.length === 1
+              ? 'grid-cols-1 max-w-md'
+              : sitesToRender.length === 2
+                ? 'grid-cols-1 sm:grid-cols-2'
+                : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3';
+
+            card.innerHTML = `
+              <div class="md:w-52 shrink-0 flex flex-row md:flex-col items-center md:items-start justify-between md:justify-start gap-2">
+                <div class="flex items-center gap-2.5">
+                  <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg text-xs font-bold bg-unesco text-white tabular-nums shadow-xs">
+                    #${c.slotIndex}
+                  </span>
+                  <div>
+                    <div class="text-sm sm:text-base font-bold text-ink tabular-nums">${c.rangeLabel}</div>
+                    <div class="text-[11px] text-stone-400 tabular-nums">${c.yearsAgoLabel}</div>
+                  </div>
+                </div>
+                <div class="flex flex-wrap items-center gap-1.5 md:mt-1">
+                  <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold ${c.globalEra.bg}">${c.globalEra.label}</span>
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-stone-100 text-stone-600">
+                    ${visibleSites.length} ${visibleSites.length === 1 ? 'site' : 'sites'}
+                  </span>
+                </div>
+              </div>
+              <div class="flex-1 grid ${gridCols} gap-3 md:border-l md:border-sand md:pl-4">
+                ${siteCardsHtml}
+                ${expandFooterHtml}
+              </div>
+            `;
+
+            card.querySelectorAll('.open-modal-trigger').forEach((el) => {
+              el.addEventListener('click', () => openModal(c, visibleSites));
+            });
+
+            const toggleExpandBtn = card.querySelector('.toggle-expand-row');
+            if (toggleExpandBtn) {
+              toggleExpandBtn.addEventListener('click', () => {
+                if (state.expandedCenturies.has(c.startYr)) {
+                  state.expandedCenturies.delete(c.startYr);
+                } else {
+                  state.expandedCenturies.add(c.startYr);
+                }
+                renderGrid();
+              });
+            }
+
+            fragment.appendChild(card);
+            return;
+          }
+
+          // ------------------------------------------------------------------
+          // MODE B & C: Gallery Cards & Compact 10×10 Poster
+          // ------------------------------------------------------------------
+          if (isEmpty) {
+            // Empty Century Tile — preserves honest 100-slot visual spacing
+            card.className = isPoster
+              ? 'grid-tile flex flex-col justify-between p-2 rounded-lg border border-dashed border-stone-300 bg-stone-100/70 min-h-[115px] text-center'
+              : 'grid-tile flex flex-col justify-between p-4 rounded-2xl border border-dashed border-stone-300 bg-stone-100/60 min-h-[250px]';
+
+            card.innerHTML = isPoster
+              ? `
+                <div class="flex items-center justify-between text-[10px] font-bold text-stone-400 tabular-nums">
+                  <span>#${c.slotIndex}</span>
+                  <span class="px-1.5 py-0.2 rounded ${c.globalEra.bg} text-[9px]">${c.globalEra.label.slice(0, 4)}</span>
+                </div>
+                <div class="my-auto py-2">
+                  <div class="text-[11px] font-bold text-stone-500 tabular-nums leading-tight">${c.rangeLabel}</div>
+                  <div class="text-[10px] italic text-stone-400 mt-0.5">Empty</div>
+                </div>
+              `
+              : `
+                <div class="flex items-center justify-between gap-2">
+                  <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg text-xs font-bold bg-stone-200 text-stone-500 tabular-nums">#${c.slotIndex}</span>
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold ${c.globalEra.bg}">${c.globalEra.label}</span>
+                </div>
+                <div class="text-center my-auto py-6">
+                  <div class="text-sm font-bold text-stone-500 tabular-nums">${c.rangeLabel}</div>
+                  <div class="text-[11px] text-stone-400 tabular-nums mb-2">${c.yearsAgoLabel}</div>
+                  <div class="text-xs italic text-stone-400">No UNESCO site anchored in this century</div>
+                </div>
+                <div class="h-2"></div>
+              `;
+
+            fragment.appendChild(card);
+            return;
+          }
+
+          // Populated Century Tile with Wikimedia Commons Photograph
+          const safeIdx = c.activeSiteIdx % visibleSites.length;
+          const site = visibleSites[safeIdx];
+          const extraCount = visibleSites.length - 1;
+          const wikiUrl = getSiteUrl(site);
+          const linkLabel = getSiteLinkLabel(site);
+          const directAttr = site.imageUrl ? `data-direct-src="${site.imageUrl}"` : '';
+          const badgeText = site.inscribed
+            ? `UNESCO ${site.inscribed}`
+            : (site.whsId ? `UNESCO #${site.whsId}` : 'UNESCO');
+
+          card.className = isPoster
+            ? 'grid-tile group relative flex flex-col rounded-lg border border-sand bg-white shadow-xs overflow-hidden cursor-pointer hover:ring-2 hover:ring-unesco transition'
+            : 'grid-tile group relative flex flex-col rounded-2xl border border-sand bg-white shadow-sm overflow-hidden hover:shadow-md hover:border-unesco/60 transition';
+
+          if (isPoster) {
+            card.innerHTML = `
+              <div class="relative aspect-[4/3] w-full img-skeleton overflow-hidden bg-stone-200">
+                <img
+                  alt="${site.name}"
+                  ${directAttr}
+                  data-wiki="${site.wiki || ''}"
+                  data-name="${site.name}"
+                  class="lazy-photo w-full h-full object-cover opacity-0 transition-opacity duration-300 group-hover:scale-105"
+                />
+                <span class="absolute top-1 left-1 px-1.5 py-0.5 rounded bg-ink/80 text-white text-[9px] font-bold tabular-nums">#${c.slotIndex}</span>
+                ${extraCount > 0 ? `<span class="absolute top-1 right-1 px-1.5 py-0.5 rounded bg-unesco text-white text-[9px] font-bold">+${extraCount}</span>` : ''}
+              </div>
+              <div class="p-1.5 flex-1 flex flex-col justify-between">
+                <div class="text-[10px] font-bold text-crimson tabular-nums leading-tight">${c.rangeLabel}</div>
+                <div class="font-serif text-[11px] font-bold text-ink leading-tight line-clamp-2 mt-0.5">${site.name}</div>
+              </div>
+            `;
+            card.addEventListener('click', () => openModal(c, visibleSites));
+          } else {
+            const regionBadge = site.region === 'India'
+              ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-900 border border-amber-200">India</span>'
+              : '<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-stone-100 text-stone-600">Global</span>';
+
+            card.innerHTML = `
+              <!-- Photo Header -->
+              <div class="relative aspect-[16/10] w-full img-skeleton overflow-hidden bg-stone-200 cursor-pointer open-modal-trigger">
+                <img
+                  alt="${site.name}"
+                  ${directAttr}
+                  data-wiki="${site.wiki || ''}"
+                  data-name="${site.name}"
+                  class="lazy-photo w-full h-full object-cover opacity-0 transition duration-300 group-hover:scale-105"
+                />
+                <!-- Top Overlay Badges -->
+                <div class="absolute top-2.5 left-2.5 flex items-center gap-1.5">
+                  <span class="px-2 py-0.5 rounded-md bg-ink/85 text-white text-[11px] font-bold tabular-nums shadow-xs">
+                    #${c.slotIndex} · ${c.rangeLabel}
+                  </span>
+                </div>
+                <span class="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-full text-[10px] font-bold shadow-xs ${c.globalEra.bg}">
+                  ${c.globalEra.label}
+                </span>
+
+                <!-- Bottom Overlay: Multi-site count pill if >1 site -->
+                ${extraCount > 0 ? `
+                  <div class="absolute bottom-2 right-2 px-2 py-0.5 rounded-full bg-unesco/95 text-white text-[10px] font-bold shadow-xs">
+                    ${safeIdx + 1} / ${visibleSites.length} sites
+                  </div>
+                ` : ''}
+              </div>
+
+              <!-- Card Body -->
+              <div class="p-3.5 flex-1 flex flex-col justify-between">
+                <div>
+                  <div class="flex flex-wrap items-center justify-between gap-1.5 mb-1.5">
+                    <div class="flex items-center gap-1">
+                      ${regionBadge}
+                      <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-unesco/10 text-unesco tabular-nums">${badgeText}</span>
+                    </div>
+                    <span class="text-[11px] font-semibold text-crimson tabular-nums">${site.built}</span>
+                  </div>
+
+                  <h3 class="font-serif text-base font-bold text-ink leading-snug mb-0.5">
+                    <a href="${wikiUrl}" target="_blank" rel="noopener noreferrer" class="hover:text-unesco hover:underline">
+                      ${site.name}
+                    </a>
+                  </h3>
+                  <div class="text-xs font-medium text-stone-500 mb-1.5">${site.country}</div>
+                  ${site.note ? `<p class="text-xs text-stone-600 leading-relaxed line-clamp-2">${site.note}</p>` : ''}
+                </div>
+
+                <!-- Card Footer Actions -->
+                <div class="no-print flex items-center justify-between gap-2 mt-3 pt-2.5 border-t border-sand/70">
+                  <div class="flex items-center gap-2.5">
+                    <a
+                      href="${wikiUrl}"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="text-xs font-semibold text-unesco hover:underline"
+                    >
+                      ${linkLabel}
+                    </a>
+                    ${extraCount > 0 ? `
+                      <button type="button" class="open-modal-trigger text-xs font-medium text-stone-500 hover:text-ink cursor-pointer">
+                        All ${visibleSites.length}
+                      </button>
+                    ` : ''}
+                  </div>
+                  ${extraCount > 0 ? `
+                    <div class="flex items-center gap-1">
+                      <button type="button" class="cycle-prev w-6 h-6 rounded-md bg-stone-100 hover:bg-stone-200 text-ink text-xs font-bold flex items-center justify-center cursor-pointer" title="Previous site in this century" aria-label="Previous site">‹</button>
+                      <button type="button" class="cycle-next w-6 h-6 rounded-md bg-stone-100 hover:bg-stone-200 text-ink text-xs font-bold flex items-center justify-center cursor-pointer" title="Next site in this century" aria-label="Next site">›</button>
+                    </div>
+                  ` : ''}
+                </div>
+              </div>
+            `;
+
+            // Wire modal open triggers
+            card.querySelectorAll('.open-modal-trigger').forEach((el) => {
+              el.addEventListener('click', () => openModal(c, visibleSites));
+            });
+
+            // Wire multi-site switcher arrows directly inside the card
+            const btnPrev = card.querySelector('.cycle-prev');
+            const btnNext = card.querySelector('.cycle-next');
+            if (btnPrev && btnNext) {
+              btnPrev.addEventListener('click', (e) => {
+                e.stopPropagation();
+                c.activeSiteIdx = (c.activeSiteIdx - 1 + visibleSites.length) % visibleSites.length;
+                renderGrid();
+              });
+              btnNext.addEventListener('click', (e) => {
+                e.stopPropagation();
+                c.activeSiteIdx = (c.activeSiteIdx + 1) % visibleSites.length;
+                renderGrid();
+              });
+            }
+          }
+
+          fragment.appendChild(card);
+        });
+
+        centuryGrid.appendChild(fragment);
+
+        // Observe all lazy photos in the newly rendered grid
+        centuryGrid.querySelectorAll('img.lazy-photo').forEach((img) => {
+          if (imageCache.has(img.dataset.wiki)) {
+            hydrateImageElement(img);
+          } else {
+            imgObserver.observe(img);
+          }
+        });
+      }
+
+      /* ======================================================================
+         8. Render Pre-8,000 BCE Deep Prehistory & Natural/Undated Photo Cards
+         ====================================================================== */
+      function renderDeepPrehistory() {
+        deepPreGrid.innerHTML = '';
+        DEEP_PREHISTORY_UNESCO.forEach((site) => {
+          const card = document.createElement('article');
+          card.className = 'grid-tile flex flex-col rounded-2xl border border-sand bg-parchment overflow-hidden shadow-xs';
+          const regionBadge = site.region === 'India'
+            ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-900 border border-amber-200">India</span>'
+            : '<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-stone-200/80 text-stone-700">Global</span>';
+          const directAttr = site.imageUrl ? `data-direct-src="${site.imageUrl}"` : '';
+          const siteUrl = getSiteUrl(site);
+          const badgeText = site.inscribed
+            ? `UNESCO ${site.inscribed}`
+            : (site.whsId ? `UNESCO #${site.whsId}` : 'UNESCO');
+
+          card.innerHTML = `
+            <div class="relative aspect-[16/10] w-full img-skeleton overflow-hidden bg-stone-200">
+              <img
+                alt="${site.name}"
+                ${directAttr}
+                data-wiki="${site.wiki || ''}"
+                data-name="${site.name}"
+                class="lazy-photo w-full h-full object-cover opacity-0 transition-opacity duration-300"
+              />
+              <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-md bg-ink/85 text-white text-[11px] font-bold tabular-nums">${site.built}</span>
+            </div>
+            <div class="p-3.5 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-1 mb-1">
+                  ${regionBadge}
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-unesco/10 text-unesco tabular-nums">${badgeText}</span>
+                </div>
+                <h3 class="font-serif text-base font-bold text-ink mb-0.5">${site.name}</h3>
+                <div class="text-xs font-medium text-stone-500 mb-1.5">${site.country}</div>
+                ${site.note ? `<p class="text-xs text-stone-600 leading-relaxed">${site.note}</p>` : ''}
+              </div>
+              <a
+                href="${siteUrl}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="no-print inline-block mt-2.5 text-xs font-semibold text-unesco hover:underline"
+              >
+                ${getSiteLinkLabel(site)}
+              </a>
+            </div>
+          `;
+          deepPreGrid.appendChild(card);
+        });
+
+        deepPreGrid.querySelectorAll('img.lazy-photo').forEach((img) => imgObserver.observe(img));
+      }
+
+      function renderUndatedSection() {
+        if (UNDATED_UNESCO.length === 0) {
+          undatedSection.classList.add('hidden');
+          return;
+        }
+        undatedSection.classList.remove('hidden');
+
+        const query = state.search.trim().toLowerCase();
+        const filtered = UNDATED_UNESCO.filter((s) => {
+          if (state.filter === 'india' && s.region !== 'India') return false;
+          if (query) {
+            return `${s.name} ${s.country} ${s.whsId || ''}`.toLowerCase().includes(query);
+          }
+          return true;
+        });
+
+        undatedSubtitle.textContent = `${filtered.length.toLocaleString()} Natural & undated UNESCO sites (parks, ecosystems, and sites without a single construction date on Wikidata).`;
+
+        const isOpen = state.undatedOpen || Boolean(query);
+        undatedGrid.classList.toggle('hidden', !isOpen);
+        btnToggleUndated.textContent = isOpen ? 'Hide Sites' : `Show ${filtered.length} Sites`;
+
+        if (!isOpen) {
+          undatedMoreWrap.classList.add('hidden');
+          return;
+        }
+
+        const visible = filtered.slice(0, state.undatedLimit);
+        undatedGrid.innerHTML = '';
+
+        const frag = document.createDocumentFragment();
+        visible.forEach((site) => {
+          const card = document.createElement('article');
+          card.className = 'grid-tile flex flex-col rounded-xl border border-sand bg-parchment overflow-hidden';
+          const directAttr = site.imageUrl ? `data-direct-src="${site.imageUrl}"` : '';
+          const siteUrl = getSiteUrl(site);
+          const regionBadge = site.region === 'India'
+            ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-900 border border-amber-200">India</span>'
+            : '<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-stone-200/80 text-stone-700">Global</span>';
+
+          card.innerHTML = `
+            <div class="relative aspect-[16/10] w-full img-skeleton overflow-hidden bg-stone-200">
+              <img
+                alt="${site.name}"
+                ${directAttr}
+                data-wiki="${site.wiki || ''}"
+                data-name="${site.name}"
+                class="lazy-photo w-full h-full object-cover opacity-0 transition-opacity duration-300"
+              />
+              ${site.whsId ? `<span class="absolute top-2 right-2 px-2 py-0.5 rounded-full text-[10px] font-bold bg-white/90 text-unesco tabular-nums">UNESCO #${site.whsId}</span>` : ''}
+            </div>
+            <div class="p-3 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-1 mb-1">
+                  ${regionBadge}
+                  <span class="text-[10px] font-medium text-stone-500">Natural / Undated</span>
+                </div>
+                <h3 class="font-serif text-sm font-bold text-ink leading-snug mb-0.5">
+                  <a href="${siteUrl}" target="_blank" rel="noopener noreferrer" class="hover:text-unesco hover:underline">${site.name}</a>
+                </h3>
+                <div class="text-xs text-stone-500">${site.country}</div>
+              </div>
+              <div class="no-print flex items-center justify-between mt-2 pt-2 border-t border-sand/70">
+                <a href="${siteUrl}" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-unesco hover:underline">
+                  ${getSiteLinkLabel(site)}
+                </a>
+                ${site.whsId ? `<a href="https://whc.unesco.org/en/list/${encodeURIComponent(site.whsId)}" target="_blank" rel="noopener noreferrer" class="text-[11px] text-stone-500 hover:underline">WHC Page</a>` : ''}
+              </div>
+            </div>
+          `;
+          frag.appendChild(card);
+        });
+
+        undatedGrid.appendChild(frag);
+        undatedGrid.querySelectorAll('img.lazy-photo').forEach((img) => imgObserver.observe(img));
+
+        const remaining = filtered.length - visible.length;
+        undatedMoreWrap.classList.toggle('hidden', remaining <= 0);
+        if (remaining > 0) {
+          btnLoadMoreUndated.textContent = `Show More (${remaining} remaining)`;
+        }
+      }
+
+      /* ======================================================================
+         8b. Live Fetch ALL ~1,200+ Official UNESCO Sites from Wikidata SPARQL
+         ====================================================================== */
+      function parseWikidataYear(isoStr) {
+        if (!isoStr || typeof isoStr !== 'string') return null;
+        const match = isoStr.match(/^(-?\d+)-/);
+        if (!match) return null;
+        const yr = parseInt(match[1], 10);
+        return Number.isFinite(yr) ? yr : null;
+      }
+
+      function formatExactYear(yr) {
+        if (yr < 0) return `~${Math.abs(yr).toLocaleString()} BCE`;
+        if (yr === 0) return '1 CE';
+        return `${yr.toLocaleString()} CE`;
+      }
+
+      function normalizeKey(str) {
+        return (str || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+      }
+
+      async function fetchAllUnescoSitesFromWikidata() {
+        if (state.fullListLoaded) return;
+        btnFetchAllUnesco.disabled = true;
+        btnFetchAllUnesco.textContent = 'Querying Wikidata...';
+        loadStatus.textContent = 'Fetching all official UNESCO sites (takes ~4–8s)...';
+
+        const sparql = `
+          SELECT ?whsId
+            (SAMPLE(?name) AS ?siteName)
+            (MIN(?inception) AS ?earliestDate)
+            (SAMPLE(?cName) AS ?countryName)
+            (SAMPLE(?img) AS ?image)
+            (SAMPLE(?article) AS ?wikiUrl)
+          WHERE {
+            ?item wdt:P757 ?whsId .
+            ?item rdfs:label ?name .
+            FILTER(LANG(?name) = "en")
+            OPTIONAL { ?item wdt:P571 ?inception . }
+            OPTIONAL {
+              ?item wdt:P17 ?c .
+              ?c rdfs:label ?cName .
+              FILTER(LANG(?cName) = "en")
+            }
+            OPTIONAL { ?item wdt:P18 ?img . }
+            OPTIONAL {
+              ?article schema:about ?item ;
+                       schema:isPartOf <https://en.wikipedia.org/> .
+            }
+          }
+          GROUP BY ?whsId
+        `;
+
+        try {
+          const endpoint = `https://query.wikidata.org/sparql?format=json&query=${encodeURIComponent(sparql)}`;
+          const res = await fetch(endpoint, {
+            headers: { Accept: 'application/sparql-results+json' }
+          });
+          if (!res.ok) throw new Error(`Wikidata returned HTTP ${res.status}`);
+          const data = await res.json();
+          const bindings = (data.results && data.results.bindings) || [];
+
+          // Build deduplication sets from our curated baseline
+          const existingWikis = new Set();
+          const existingNames = new Set();
+          const registerExisting = (s) => {
+            if (s.wiki) existingWikis.add(decodeURIComponent(s.wiki).toLowerCase());
+            if (s.name) existingNames.add(normalizeKey(s.name));
+          };
+          ALL_CENTURIES.forEach((c) => c.sites.forEach(registerExisting));
+          DEEP_PREHISTORY_UNESCO.forEach(registerExisting);
+
+          const centuryMap = new Map();
+          ALL_CENTURIES.forEach((c) => centuryMap.set(c.startYr, c));
+
+          let addedDated = 0;
+          let addedDeep = 0;
+          let addedUndated = 0;
+
+          bindings.forEach((row) => {
+            const name = row.siteName && row.siteName.value;
+            const whsId = row.whsId && row.whsId.value;
+            if (!name || !whsId) return;
+
+            const wikiUrl = row.wikiUrl ? row.wikiUrl.value : '';
+            let wikiSlug = '';
+            if (wikiUrl) {
+              const parts = wikiUrl.split('/wiki/');
+              if (parts.length > 1) wikiSlug = decodeURIComponent(parts[1]);
+            }
+
+            // Skip if already represented in our curated highlights
+            if (
+              (wikiSlug && existingWikis.has(wikiSlug.toLowerCase())) ||
+              existingNames.has(normalizeKey(name))
+            ) {
+              return;
+            }
+            if (wikiSlug) existingWikis.add(wikiSlug.toLowerCase());
+            existingNames.add(normalizeKey(name));
+
+            const country = (row.countryName && row.countryName.value) || 'International';
+            const region = country.toLowerCase().includes('india') ? 'India' : 'Global';
+
+            // Convert Wikimedia Commons Special:FilePath to fast HTTPS thumbnail
+            let imageUrl = '';
+            if (row.image && row.image.value) {
+              imageUrl = row.image.value.replace(/^http:\/\//i, 'https://') + '?width=480';
+            }
+
+            const yr = row.earliestDate ? parseWikidataYear(row.earliestDate.value) : null;
+            const siteObj = {
+              name,
+              country,
+              built: yr !== null ? formatExactYear(yr) : 'Undated / Natural',
+              whsId,
+              region,
+              wiki: wikiSlug,
+              wikiUrl,
+              imageUrl,
+              note: ''
+            };
+
+            if (yr !== null && yr >= -8000 && yr <= 2030) {
+              const bucketStart = Math.min(1900, Math.floor(yr / 100) * 100);
+              const targetCentury = centuryMap.get(bucketStart);
+              if (targetCentury) {
+                targetCentury.sites.push(siteObj);
+                addedDated++;
+                return;
+              }
+            } else if (yr !== null && yr < -8000) {
+              DEEP_PREHISTORY_UNESCO.push(siteObj);
+              addedDeep++;
+              return;
+            }
+
+            UNDATED_UNESCO.push(siteObj);
+            addedUndated++;
+          });
+
+          // Sort undated sites alphabetically for easy browsing
+          UNDATED_UNESCO.sort((a, b) => a.name.localeCompare(b.name));
+
+          state.fullListLoaded = true;
+          btnFetchAllUnesco.textContent = `All ${bindings.length.toLocaleString()} Sites Loaded ✓`;
+          btnFetchAllUnesco.className = 'px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-emerald-700 text-white cursor-default';
+          loadStatus.textContent = `+${addedDated} dated · +${addedDeep} pre-8000 BCE · ${addedUndated} natural/undated`;
+
+          renderStats();
+          renderDensityStrip();
+          renderGrid();
+          renderDeepPrehistory();
+          renderUndatedSection();
+        } catch (err) {
+          btnFetchAllUnesco.disabled = false;
+          btnFetchAllUnesco.textContent = 'Retry Load All Sites';
+          loadStatus.textContent = 'Wikidata busy — please try again in a moment.';
+        }
+      }
+
+      /* ======================================================================
+         9. Lightbox Modal for Viewing All Sites in a Century
+         ====================================================================== */
+      function openModal(century, sites) {
+        modalEyebrow.textContent = `Slot #${century.slotIndex} · ${century.globalEra.label} · ${century.yearsAgoLabel}`;
+        modalTitle.textContent = `${century.rangeLabel} (${sites.length} UNESCO ${sites.length === 1 ? 'Site' : 'Sites'})`;
+        modalBody.innerHTML = '';
+
+        sites.forEach((site) => {
+          const item = document.createElement('div');
+          item.className = 'flex flex-col sm:flex-row gap-4 p-3.5 rounded-xl bg-white border border-sand';
+          const regionBadge = site.region === 'India'
+            ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-900 border border-amber-200">India</span>'
+            : '<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-stone-100 text-stone-600">Global</span>';
+          const directAttr = site.imageUrl ? `data-direct-src="${site.imageUrl}"` : '';
+          const siteUrl = getSiteUrl(site);
+          const badgeText = site.inscribed
+            ? `UNESCO ${site.inscribed}`
+            : (site.whsId ? `UNESCO #${site.whsId}` : 'UNESCO');
+
+          item.innerHTML = `
+            <div class="sm:w-52 shrink-0 aspect-[16/11] rounded-lg img-skeleton overflow-hidden bg-stone-200">
+              <img
+                alt="${site.name}"
+                ${directAttr}
+                data-wiki="${site.wiki || ''}"
+                data-name="${site.name}"
+                class="modal-photo w-full h-full object-cover opacity-0 transition-opacity duration-300"
+              />
+            </div>
+            <div class="flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                  ${regionBadge}
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-unesco/10 text-unesco tabular-nums">${badgeText}</span>
+                  <span class="text-xs font-semibold text-crimson tabular-nums">${site.built}</span>
+                </div>
+                <h4 class="font-serif text-lg font-bold text-ink leading-snug">${site.name}</h4>
+                <div class="text-xs font-medium text-stone-500 mb-1.5">${site.country}</div>
+                ${site.note ? `<p class="text-sm text-stone-600 leading-relaxed">${site.note}</p>` : ''}
+              </div>
+              <div class="mt-2.5 flex items-center gap-3">
+                <a
+                  href="${siteUrl}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-xs font-semibold text-unesco hover:underline"
+                >
+                  ${getSiteLinkLabel(site)}
+                </a>
+                ${site.whsId ? `<a href="https://whc.unesco.org/en/list/${encodeURIComponent(site.whsId)}" target="_blank" rel="noopener noreferrer" class="text-xs text-stone-500 hover:underline">Official UNESCO Page ↗</a>` : ''}
+              </div>
+            </div>
+          `;
+          modalBody.appendChild(item);
+        });
+
+        modalBody.querySelectorAll('img.modal-photo').forEach(hydrateImageElement);
+        detailModal.classList.remove('hidden');
+        detailModal.classList.add('flex');
+      }
+
+      function closeModal() {
+        detailModal.classList.add('hidden');
+        detailModal.classList.remove('flex');
+      }
+
+      /* ======================================================================
+         10. Preload All Photos (Helpful Before Printing)
+         ====================================================================== */
+      async function preloadAllVisiblePhotos() {
+        const imgs = Array.from(document.querySelectorAll('img.lazy-photo'));
+        const pending = imgs.filter((img) => img.dataset.loaded !== 'true');
+        if (pending.length === 0) {
+          loadStatus.textContent = 'All photos loaded!';
+          return;
+        }
+        btnLoadAll.disabled = true;
+        btnLoadAll.textContent = 'Loading photos...';
+        let done = 0;
+
+        // Fetch in gentle batches of 6 to stay friendly to Wikimedia API
+        for (let i = 0; i < pending.length; i += 6) {
+          const batch = pending.slice(i, i + 6);
+          await Promise.all(
+            batch.map((img) => {
+              hydrateImageElement(img);
+              return fetchWikiThumbnail(img.dataset.wiki, img.dataset.name).then(() => {
+                done++;
+                loadStatus.textContent = `Loaded ${done}/${pending.length} photos`;
+              });
+            })
+          );
+        }
+
+        btnLoadAll.disabled = false;
+        btnLoadAll.textContent = 'All Photos Ready ✓';
+      }
+
+      /* ======================================================================
+         11. Event Wiring & Initialization
+         ====================================================================== */
+      function updateFilterUI() {
+        filterButtons.forEach((btn) => {
+          const active = btn.getAttribute('data-filter') === state.filter;
+          btn.className = active
+            ? 'filter-btn px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold border transition cursor-pointer bg-ink text-parchment border-ink'
+            : 'filter-btn px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold border transition cursor-pointer bg-white text-stone-700 border-stone-300 hover:border-ink';
+        });
+      }
+
+      function updateLayoutUI() {
+        layoutButtons.forEach((btn) => {
+          const active = btn.getAttribute('data-layout') === state.layout;
+          btn.className = active
+            ? 'layout-btn px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer bg-unesco text-white border-unesco'
+            : 'layout-btn px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer bg-white text-stone-700 border-stone-300 hover:border-ink';
+        });
+      }
+
+      filterButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.filter = btn.getAttribute('data-filter');
+          updateFilterUI();
+          renderGrid();
+          renderUndatedSection();
+        });
+      });
+
+      layoutButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.layout = btn.getAttribute('data-layout');
+          updateLayoutUI();
+          renderGrid();
+        });
+      });
+
+      searchInput.addEventListener('input', (e) => {
+        state.search = e.target.value;
+        renderGrid();
+        renderUndatedSection();
+      });
+
+      btnSort.addEventListener('click', () => {
+        state.newestFirst = !state.newestFirst;
+        btnSort.textContent = state.newestFirst ? 'Newest → Oldest' : 'Oldest → Newest';
+        renderDensityStrip();
+        renderGrid();
+      });
+
+      btnFetchAllUnesco.addEventListener('click', fetchAllUnescoSitesFromWikidata);
+
+      btnToggleUndated.addEventListener('click', () => {
+        state.undatedOpen = !state.undatedOpen;
+        renderUndatedSection();
+      });
+
+      btnLoadMoreUndated.addEventListener('click', () => {
+        state.undatedLimit += 48;
+        renderUndatedSection();
+      });
+
+      btnLoadAll.addEventListener('click', preloadAllVisiblePhotos);
+
+      btnPrint.addEventListener('click', async () => {
+        await preloadAllVisiblePhotos();
+        window.print();
+      });
+
+      btnCloseModal.addEventListener('click', closeModal);
+      detailModal.addEventListener('click', (e) => {
+        if (e.target === detailModal) closeModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !detailModal.classList.contains('hidden')) {
+          closeModal();
+        }
+      });
+
+      // Initialize on load
+      renderStats();
+      renderDensityStrip();
+      renderGrid();
+      renderDeepPrehistory();
+    })();
+  </script>
+</body>
+</html>
