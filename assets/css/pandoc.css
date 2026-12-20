@@ -1,0 +1,358 @@
+@import url("https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Literata:opsz,wght@7..72,400;500;600;700&display=swap");
+
+:root {
+  color-scheme: light dark;
+  font-family: "Literata", Georgia, serif;
+  font-size: 16px;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  --page: #f5f7fb;
+  --surface: #fff;
+  --surface-raised: #fff;
+  --ink: #20283a;
+  --muted: #647087;
+  --line: #dce2ed;
+  --primary: #3659a8;
+  --primary-soft: #e9efff;
+  --code-bg: #edf1f7;
+  --shadow: 0 12px 36px rgb(34 49 82 / 8%);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #111827;
+    --surface: #182233;
+    --surface-raised: #202c40;
+    --ink: #e5eaf4;
+    --muted: #a7b2c7;
+    --line: #354156;
+    --primary: #a9bdff;
+    --primary-soft: #283653;
+    --code-bg: #101827;
+    --shadow: 0 12px 36px rgb(0 0 0 / 18%);
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font-family: "Literata", Georgia, serif;
+  line-height: 1.8;
+}
+
+.site-header {
+  background: #18243a;
+  color: #fff;
+  font-family: "Fira Sans", sans-serif;
+}
+
+.site-header-inner {
+  display: flex;
+  width: min(1120px, calc(100% - 40px));
+  min-height: 62px;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 auto;
+}
+
+.brand,
+.library-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.brand {
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.library-link {
+  border: 1px solid rgb(255 255 255 / 28%);
+  border-radius: 999px;
+  padding: 0.4rem 0.8rem;
+  color: #e2eaff;
+  font-size: 0.85rem;
+}
+
+.library-link:hover {
+  background: rgb(255 255 255 / 10%);
+}
+
+.page-shell {
+  width: min(900px, calc(100% - 40px));
+  margin: 3rem auto 5rem;
+}
+
+.page-heading {
+  margin-bottom: 2rem;
+}
+
+.eyebrow {
+  margin: 0 0 0.5rem;
+  color: var(--primary);
+  font-family: "Fira Sans", sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.page-heading h1 {
+  margin: 0;
+  font-family: "Fira Sans", sans-serif;
+  font-size: clamp(2.1rem, 5vw, 3.25rem);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+}
+
+.subtitle {
+  margin: 0.8rem 0 0;
+  color: var(--muted);
+  font-size: 1.15rem;
+}
+
+.document-date {
+  margin: 0.75rem 0 0;
+  color: var(--muted);
+  font-family: "Fira Sans", sans-serif;
+  font-size: 0.9rem;
+}
+
+.toc-panel {
+  margin: 0 0 2.5rem;
+  border: 1px solid var(--line);
+  border-radius: 0.85rem;
+  padding: 1.15rem 1.4rem;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  font-family: "Fira Sans", sans-serif;
+}
+
+.toc-panel h2 {
+  margin: 0 0 0.4rem;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.toc-panel ul {
+  margin: 0.25rem 0 0;
+  padding-left: 1.2rem;
+}
+
+.toc-panel li {
+  margin: 0.15rem 0;
+}
+
+.toc-panel a {
+  color: var(--primary);
+  font-size: 0.92rem;
+  text-decoration: none;
+}
+
+.toc-panel a:hover {
+  text-decoration: underline;
+}
+
+.prose {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: 1.075rem;
+}
+
+.prose h2,
+.prose h3,
+.prose h4,
+.prose h5,
+.prose h6 {
+  margin: 2.2em 0 0.65em;
+  color: var(--ink);
+  font-family: "Fira Sans", sans-serif;
+  font-weight: 600;
+  line-height: 1.3;
+  scroll-margin-top: 1.5rem;
+}
+
+.prose h2 {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 0.35em;
+  font-size: 1.75rem;
+}
+
+.prose h3 {
+  font-size: 1.35rem;
+}
+
+.prose h4,
+.prose h5,
+.prose h6 {
+  font-size: 1.1rem;
+}
+
+.prose p,
+.prose ul,
+.prose ol,
+.prose table,
+.prose blockquote,
+.prose pre {
+  margin-top: 1.05em;
+  margin-bottom: 1.05em;
+}
+
+.prose a {
+  color: var(--primary);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.16em;
+}
+
+.prose a:hover {
+  text-decoration-thickness: 2px;
+}
+
+.prose img,
+.prose video {
+  max-width: 100%;
+  height: auto;
+  border-radius: 0.65rem;
+}
+
+.prose blockquote {
+  margin-right: 0;
+  margin-left: 0;
+  border-left: 4px solid var(--primary);
+  border-radius: 0 0.55rem 0.55rem 0;
+  padding: 0.25rem 1.1rem;
+  background: var(--primary-soft);
+  color: var(--muted);
+}
+
+.prose blockquote > :first-child {
+  margin-top: 0.45rem;
+}
+
+.prose blockquote > :last-child {
+  margin-bottom: 0.45rem;
+}
+
+.prose code,
+.prose pre {
+  font-family: "JetBrains Mono", "SFMono-Regular", Consolas, monospace;
+  font-size: 0.88em;
+}
+
+.prose :not(pre) > code {
+  border-radius: 0.3rem;
+  padding: 0.12em 0.35em;
+  background: var(--code-bg);
+}
+
+.prose pre {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  padding: 1.15rem 1.3rem;
+  background: var(--code-bg);
+  line-height: 1.65;
+  tab-size: 4;
+}
+
+.prose pre code {
+  padding: 0;
+  background: none;
+  font-size: 0.84rem;
+}
+
+.prose table {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  border-spacing: 0;
+  border: 1px solid var(--line);
+  border-radius: 0.6rem;
+  background: var(--surface);
+}
+
+.prose th,
+.prose td {
+  border-bottom: 1px solid var(--line);
+  padding: 0.65rem 0.85rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.prose th {
+  background: var(--primary-soft);
+  font-family: "Fira Sans", sans-serif;
+  font-weight: 600;
+}
+
+.prose tr:last-child td {
+  border-bottom: 0;
+}
+
+.prose hr {
+  height: 1px;
+  margin: 2.5rem 0;
+  border: 0;
+  background: var(--line);
+}
+
+.prose li {
+  padding-left: 0.2rem;
+}
+
+.prose li + li {
+  margin-top: 0.25rem;
+}
+
+.site-footer {
+  border-top: 1px solid var(--line);
+  padding: 1.5rem 1rem 2.5rem;
+  color: var(--muted);
+  font-family: "Fira Sans", sans-serif;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.site-footer a {
+  color: var(--primary);
+  text-decoration: none;
+}
+
+.site-footer a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+  .site-header-inner {
+    width: calc(100% - 28px);
+  }
+
+  .page-shell {
+    width: calc(100% - 28px);
+    margin-top: 2rem;
+  }
+
+  .page-heading h1 {
+    font-size: 2.2rem;
+  }
+
+  .prose {
+    font-size: 1rem;
+  }
+
+  .toc-panel {
+    padding: 1rem;
+  }
+}
