@@ -1,10 +1,9 @@
-@import url("https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&family=Ubuntu+Mono:wght@400;700&display=swap");
+@import url("fonts.css");
 
 :root {
   color-scheme: light dark;
   font-family: "Ubuntu", sans-serif;
   font-size: 16px;
-  font-synthesis: none;
   text-rendering: optimizeLegibility;
   --page: #f5f7fb;
   --surface: #fff;
@@ -57,7 +56,7 @@ body {
 
 .site-header-inner {
   display: flex;
-  width: min(1640px, calc(100% - 80px));
+  width: min(1100px, calc(100% - 40px));
   min-height: 76px;
   align-items: center;
   justify-content: space-between;
@@ -91,11 +90,15 @@ body {
 }
 
 .page-shell {
-  width: min(1640px, calc(100% - 80px));
+  display: grid;
+  width: min(1100px, calc(100% - 40px));
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 280px);
+  column-gap: 2rem;
   margin: 2rem auto 5rem;
 }
 
 .page-heading {
+  grid-column: 1 / -1;
   margin-bottom: 3rem;
 }
 
@@ -132,10 +135,16 @@ body {
 }
 
 .toc-panel {
-  margin: 0 0 4rem;
+  position: sticky;
+  top: 1rem;
+  grid-column: 2;
+  grid-row: 2;
+  align-self: start;
+  max-height: calc(100vh - 2rem);
+  overflow-y: auto;
   border: 1px solid var(--line);
   border-radius: 1.2rem;
-  padding: 2rem 2.5rem;
+  padding: 1.25rem;
   background: var(--surface);
   box-shadow: var(--shadow);
   font-family: "Ubuntu", sans-serif;
@@ -148,27 +157,47 @@ body {
 }
 
 .toc-panel ul {
-  margin: 0.4rem 0;
-  padding-left: 1.4rem;
+  margin: 0.2rem 0;
+  padding-left: 0.8rem;
+  list-style: none;
 }
 
 .toc-panel li {
-  margin: 0.45rem 0;
+  margin: 0.12rem 0;
 }
 
 .toc-panel a {
+  display: block;
+  border-left: 2px solid transparent;
+  border-radius: 0.25rem;
+  padding: 0.35rem 0.5rem;
   color: var(--primary);
-  font-size: 1.2rem;
-  line-height: 1.55;
+  font-size: 0.88rem;
+  line-height: 1.45;
   text-decoration: none;
 }
 
 .toc-panel a:hover {
+  background: var(--primary-soft);
   text-decoration: underline;
 }
 
+#TOC > ul {
+  padding-left: 0;
+}
+
+#TOC a[aria-current="location"] {
+  border-left-color: var(--primary);
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-weight: 700;
+}
+
 .prose {
+  grid-column: 1;
+  grid-row: 2;
   min-width: 0;
+  max-width: 760px;
   overflow-wrap: anywhere;
   font-size: 1.075rem;
 }
@@ -251,6 +280,12 @@ body {
 .prose pre {
   font-family: "Ubuntu Mono", "SFMono-Regular", Consolas, monospace;
   font-size: 0.88em;
+}
+
+.prose pre,
+.prose pre code,
+.prose pre code * {
+  font-family: "Ubuntu Mono", "SFMono-Regular", Consolas, monospace;
 }
 
 .prose :not(pre) > code {
@@ -343,6 +378,7 @@ body {
   }
 
   .page-shell {
+    display: block;
     width: calc(100% - 28px);
     margin-top: 1.5rem;
   }
@@ -356,7 +392,10 @@ body {
   }
 
   .toc-panel {
+    position: static;
+    max-height: none;
     margin-bottom: 3rem;
+    overflow: visible;
     padding: 1.25rem;
   }
 
@@ -366,5 +405,22 @@ body {
 
   .toc-panel a {
     font-size: 1rem;
+  }
+}
+
+@media (min-width: 601px) and (max-width: 900px) {
+  .page-shell {
+    display: block;
+  }
+
+  .toc-panel {
+    position: static;
+    max-height: none;
+    margin-bottom: 3rem;
+    overflow: visible;
+  }
+
+  .prose {
+    max-width: none;
   }
 }

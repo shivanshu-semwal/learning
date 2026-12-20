@@ -14,8 +14,6 @@ $if(date-meta)$
   <meta name="dcterms.date" content="$date-meta$">
 $endif$
   <title>$if(title-prefix)$$title-prefix$ &mdash; $endif$$pagetitle$</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="/learning/assets/css/pandoc.css">
 $if(math)$
 $math$
@@ -71,5 +69,39 @@ $body$
 $for(include-after)$
 $include-after$
 $endfor$
+  <script>
+    const toc = document.querySelector('[role="doc-toc"]');
+    if (toc) {
+      const entries = [...toc.querySelectorAll('a[href^="#"]')]
+        .map(link => ({ link, heading: document.getElementById(link.hash.slice(1)) }))
+        .filter(entry => entry.heading);
+      let scheduled = false;
+
+      const updateCurrentSection = () => {
+        let current = entries[0];
+        for (const entry of entries) {
+          if (entry.heading.getBoundingClientRect().top > 120) break;
+          current = entry;
+        }
+        for (const entry of entries) {
+          if (entry === current) entry.link.setAttribute("aria-current", "location");
+          else entry.link.removeAttribute("aria-current");
+        }
+        scheduled = false;
+      };
+
+      const scheduleUpdate = () => {
+        if (!scheduled) {
+          scheduled = true;
+          requestAnimationFrame(updateCurrentSection);
+        }
+      };
+
+      window.addEventListener("scroll", scheduleUpdate, { passive: true });
+      window.addEventListener("resize", scheduleUpdate);
+      window.addEventListener("hashchange", scheduleUpdate);
+      updateCurrentSection();
+    }
+  </script>
 </body>
 </html>
