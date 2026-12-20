@@ -1,8 +1,8 @@
-@import url("https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Literata:opsz,wght@7..72,400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&family=Ubuntu+Mono:wght@400;700&display=swap");
 
 :root {
   color-scheme: light dark;
-  font-family: "Literata", Georgia, serif;
+  font-family: "Ubuntu", sans-serif;
   font-size: 16px;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -45,14 +45,14 @@ body {
   margin: 0;
   background: var(--page);
   color: var(--ink);
-  font-family: "Literata", Georgia, serif;
+  font-family: "Ubuntu", sans-serif;
   line-height: 1.8;
 }
 
 .site-header {
   background: #18243a;
   color: #fff;
-  font-family: "Fira Sans", sans-serif;
+  font-family: "Ubuntu", sans-serif;
 }
 
 .site-header-inner {
@@ -100,7 +100,7 @@ body {
 .eyebrow {
   margin: 0 0 0.5rem;
   color: var(--primary);
-  font-family: "Fira Sans", sans-serif;
+  font-family: "Ubuntu", sans-serif;
   font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.13em;
@@ -109,7 +109,7 @@ body {
 
 .page-heading h1 {
   margin: 0;
-  font-family: "Fira Sans", sans-serif;
+  font-family: "Ubuntu", sans-serif;
   font-size: clamp(2.1rem, 5vw, 3.25rem);
   font-weight: 600;
   letter-spacing: -0.035em;
@@ -125,7 +125,7 @@ body {
 .document-date {
   margin: 0.75rem 0 0;
   color: var(--muted);
-  font-family: "Fira Sans", sans-serif;
+  font-family: "Ubuntu", sans-serif;
   font-size: 0.9rem;
 }
 
@@ -136,7 +136,7 @@ body {
   padding: 1.15rem 1.4rem;
   background: var(--surface);
   box-shadow: var(--shadow);
-  font-family: "Fira Sans", sans-serif;
+  font-family: "Ubuntu", sans-serif;
 }
 
 .toc-panel h2 {
@@ -177,7 +177,7 @@ body {
 .prose h6 {
   margin: 2.2em 0 0.65em;
   color: var(--ink);
-  font-family: "Fira Sans", sans-serif;
+  font-family: "Ubuntu", sans-serif;
   font-weight: 600;
   line-height: 1.3;
   scroll-margin-top: 1.5rem;
@@ -246,7 +246,7 @@ body {
 
 .prose code,
 .prose pre {
-  font-family: "JetBrains Mono", "SFMono-Regular", Consolas, monospace;
+  font-family: "Ubuntu Mono", "SFMono-Regular", Consolas, monospace;
   font-size: 0.88em;
 }
 
@@ -293,7 +293,7 @@ body {
 
 .prose th {
   background: var(--primary-soft);
-  font-family: "Fira Sans", sans-serif;
+  font-family: "Ubuntu", sans-serif;
   font-weight: 600;
 }
 
@@ -320,7 +320,7 @@ body {
   border-top: 1px solid var(--line);
   padding: 1.5rem 1rem 2.5rem;
   color: var(--muted);
-  font-family: "Fira Sans", sans-serif;
+  font-family: "Ubuntu", sans-serif;
   font-size: 0.9rem;
   text-align: center;
 }
